@@ -253,10 +253,11 @@ def create_rait_college_deck():
     s3 = prs.slides.add_slide(blank_layout)
     add_beamer_chrome(s3, 3, "Introduction")
     add_bullet_items(s3, [
-        ("Neuro-Symbolic Legal Invariant Checker", "is a formal verification engine that automatically detects mathematical and deadline contradictions inside commercial financial credit agreements."),
-        "It uses a custom 3-layer NumPy MLP Neural Classifier (trained on 1,170 labeled banking clauses) and a domain grammar compiler to translate unstructured legal English into formal Abstract Syntax Trees (ASTs).",
-        "A Pure-Python DPLL(T) and Exact Rational Simplex (fractions.Fraction) SMT Solver verifies cross-clause safety invariants locally on CPU in milliseconds, generating counterexamples and automated legal redlines.",
-    ], top_in=1.7, font_pt=17.5, gap_in=0.32)
+        ("Neuro-Symbolic Legal Invariant Checker", "automatically detects mathematical and deadline conflicts inside commercial financial contracts."),
+        "Our custom 3-layer NumPy Neural Network (1,170 clauses) and compiler convert legal English into structured math rules (ASTs).",
+        ("Custom Python SMT Solver (DPLL(T) + Exact Simplex):", "DPLL handles logical conditions (AND, OR, NOT), while Exact Rational Simplex (fractions.Fraction) checks if all number limits hold together with zero rounding errors."),
+        ("Local Proof & Redline Fix:", "If one clause caps borrowing at <= 30 crore while another requires >= 40 crore, it proves the clash locally on CPU in milliseconds (no external SMT engine) and writes a fix."),
+    ], top_in=1.50, font_pt=16.0, gap_in=0.20)
 
     # ---------------- SLIDE 4: DETAILED LITERATURE SURVEY ----------------
     s4 = prs.slides.add_slide(blank_layout)
@@ -327,7 +328,7 @@ def create_rait_college_deck():
         "Construct the FinCov-1170 banking covenant dataset (9 classes, 936 train / 234 test) and an 80+ synonym financial lexicon.",
         "Implement and train a 3-Layer NumPy MLP Neural Network from scratch using TF-IDF normalization, backprop, and Adam.",
         "Engineer a Legal-to-AST Compiler with section/proviso segmentation and automatic cross-clause invariant synthesis.",
-        "Build a Pure-Python DPLL(T) + Two-Phase Exact Rational Simplex SMT Solver (fractions.Fraction, Bland's Rule, Non-Vacuity).",
+        "Build a Pure-Python SMT Solver combining DPLL logic search (AND/OR/NOT) with Exact Rational Simplex (fractions.Fraction) locally on CPU with zero rounding errors.",
         "Deliver an interactive Streamlit Dashboard with live contract editing, counterexample proofs, and automated redlines.",
     ], top_in=1.55, font_pt=16.5, gap_in=0.18)
 

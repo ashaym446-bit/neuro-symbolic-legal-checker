@@ -93,10 +93,11 @@
 % ==================== SLIDE 3: INTRODUCTION ====================
 \begin{frame}{Introduction}
   \begin{itemize}
-    \setlength\itemsep{1.0em}
-    \item \textbf{Neuro-Symbolic Legal Invariant Checker} is an automated formal verification system that detects mathematical and deadline contradictions inside commercial financial contracts.
-    \item It uses a \textbf{custom 3-layer NumPy MLP Neural Classifier} (trained on 1,170 labeled banking clauses) and domain grammar compiler to translate legal English into formal mathematical Abstract Syntax Trees (ASTs).
-    \item A \textbf{Pure-Python DPLL(T) and Exact Rational Simplex (\texttt{fractions.Fraction}) SMT Solver} proves cross-clause invariants locally on CPU in milliseconds, generating counterexamples and automated redlines.
+    \setlength\itemsep{0.68em}
+    \item \textbf{Neuro-Symbolic Legal Invariant Checker} automatically detects mathematical and deadline conflicts inside commercial financial contracts.
+    \item Our custom \textbf{3-layer NumPy Neural Network} (1,170 clauses) and compiler convert legal English into structured math rules (ASTs).
+    \item \textbf{Custom Python SMT Solver (DPLL(T) + Exact Simplex):} \textbf{DPLL} handles logical conditions (\texttt{AND}, \texttt{OR}, \texttt{NOT}), while \textbf{Exact Rational Simplex} (\texttt{fractions.Fraction}) checks if all number limits hold together with zero rounding errors.
+    \item \textbf{Local Proof \& Redline Fix:} If one clause caps borrowing at $\le 30$ crore while another requires $\ge 40$ crore, it proves the clash locally on CPU in milliseconds (no external SMT engine) and writes a fix.
   \end{itemize}
 \end{frame}
 
@@ -149,7 +150,7 @@
     \item Build the \textbf{FinCov-1170} banking covenant dataset (9 classes, 936 train / 234 test) and an 80+ synonym financial lexicon.
     \item Implement and train a \textbf{3-Layer NumPy MLP Neural Network} from scratch using TF-IDF normalization, analytical backpropagation, and Adam.
     \item Engineer a \textbf{Legal-to-AST Compiler} with section/proviso segmentation and automatic cross-clause invariant synthesis.
-    \item Build a \textbf{Pure-Python DPLL(T) + Two-Phase Exact Rational Simplex SMT Solver} (\texttt{fractions.Fraction}, Bland's Rule, and Non-Vacuity checking).
+    \item Build a \textbf{Pure-Python SMT Solver} combining \textbf{DPLL logic search} (\texttt{AND}/\texttt{OR}/\texttt{NOT}) with \textbf{Exact Rational Simplex} (\texttt{fractions.Fraction}) locally on CPU with zero rounding errors.
     \item Provide an interactive \textbf{Streamlit Dashboard} with live contract editing, counterexample proofs, and automated redlines.
   \end{itemize}
 \end{frame}
