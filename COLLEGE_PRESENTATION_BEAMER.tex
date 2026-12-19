@@ -145,13 +145,14 @@
 
 % ==================== SLIDE 7: OBJECTIVES ====================
 \begin{frame}{Objectives}
+  \small
   \begin{itemize}
-    \setlength\itemsep{0.7em}
-    \item Build the \textbf{FinCov-1170} banking covenant dataset (9 classes, 936 train / 234 test) and an 80+ synonym financial lexicon.
-    \item Implement and train a \textbf{3-Layer NumPy MLP Neural Network} from scratch using TF-IDF normalization, analytical backpropagation, and Adam.
-    \item Engineer a \textbf{Legal-to-AST Compiler} with section/proviso segmentation and automatic cross-clause invariant synthesis.
-    \item Build a \textbf{Pure-Python SMT Solver} combining \textbf{DPLL logic search} (\texttt{AND}/\texttt{OR}/\texttt{NOT}) with \textbf{Exact Rational Simplex} (\texttt{fractions.Fraction}) locally on CPU with zero rounding errors.
-    \item Provide an interactive \textbf{Streamlit Dashboard} with live contract editing, counterexample proofs, and automated redlines.
+    \setlength\itemsep{0.58em}
+    \item Build the \textbf{FinCov-1170} loan-rule dataset (9 classes, 936 train / 234 test) and an 80+ word banking dictionary (\textbf{financial lexicon}).
+    \item Train a \textbf{3-Layer NumPy MLP Neural Network} from scratch (using \textbf{TF-IDF} normalization, \textbf{analytical backpropagation}, and \textbf{Adam}) to read and sort clauses automatically.
+    \item Build a \textbf{Legal-to-AST Compiler} that splits contract sections/exceptions (\textbf{provisos}) into math rules and auto-creates cross-clause checks (\textbf{invariants}).
+    \item Build a \textbf{Pure-Python DPLL(T) + Two-Phase Exact Rational Simplex SMT Solver} (\texttt{fractions.Fraction}, \textbf{Bland's Rule}, \textbf{Non-Vacuity}) to prove clashes locally with zero rounding errors.
+    \item Build an interactive \textbf{Streamlit Dashboard} for live contract editing that shows breaking-number proofs (\textbf{counterexamples}) and clause fixes (\textbf{redlines}).
   \end{itemize}
 \end{frame}
 

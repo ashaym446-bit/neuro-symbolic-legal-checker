@@ -325,12 +325,12 @@ def create_rait_college_deck():
     s7 = prs.slides.add_slide(blank_layout)
     add_beamer_chrome(s7, 7, "Objectives")
     add_bullet_items(s7, [
-        "Construct the FinCov-1170 banking covenant dataset (9 classes, 936 train / 234 test) and an 80+ synonym financial lexicon.",
-        "Implement and train a 3-Layer NumPy MLP Neural Network from scratch using TF-IDF normalization, backprop, and Adam.",
-        "Engineer a Legal-to-AST Compiler with section/proviso segmentation and automatic cross-clause invariant synthesis.",
-        "Build a Pure-Python SMT Solver combining DPLL logic search (AND/OR/NOT) with Exact Rational Simplex (fractions.Fraction) locally on CPU with zero rounding errors.",
-        "Deliver an interactive Streamlit Dashboard with live contract editing, counterexample proofs, and automated redlines.",
-    ], top_in=1.55, font_pt=16.5, gap_in=0.18)
+        ("FinCov-1170 Dataset:", "Build the 1,170-clause loan-rule dataset (9 classes, 936 train / 234 test) and an 80+ word banking dictionary (financial lexicon)."),
+        ("Custom Neural Network:", "Train a 3-Layer NumPy MLP Neural Network from scratch (TF-IDF normalization, analytical backpropagation, Adam) to sort clauses automatically."),
+        ("Legal-to-AST Compiler:", "Split contract sections and exceptions (provisos) into math rules and auto-create cross-clause safety checks (invariants)."),
+        ("Exact Python SMT Solver:", "Build a Pure-Python DPLL(T) + Two-Phase Exact Rational Simplex SMT Solver (fractions.Fraction, Bland's Rule, Non-Vacuity) with zero rounding errors."),
+        ("Streamlit Dashboard:", "Provide live contract editing showing exact breaking-number proofs (counterexamples) and suggested clause fixes (redlines)."),
+    ], top_in=1.45, font_pt=15.5, gap_in=0.14)
 
     # ---------------- SLIDE 8: PROPOSED SYSTEM ARCHITECTURE ----------------
     s8 = prs.slides.add_slide(blank_layout)
