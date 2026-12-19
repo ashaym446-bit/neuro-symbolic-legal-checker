@@ -240,8 +240,8 @@ def build_pdf_blueprint(dataset, lexicon, metrics, c1_txt, real_samples):
             aspect = h / float(w)
             disp_w = width_in * inch
             disp_h = disp_w * aspect
-            if disp_h > 4.6 * inch:
-                disp_h = 4.6 * inch
+            if disp_h > 5.8 * inch:
+                disp_h = 5.8 * inch
                 disp_w = disp_h / aspect
             img_flow = RLImage(rel_path, width=disp_w, height=disp_h)
             img_flow.hAlign = "CENTER"
@@ -564,6 +564,7 @@ AUTO-SYNTHESIZED INVARIANTS:
   INV-002 (Step-Up 4.0x vs Cap) : (is_acquisition == True and ebitda < 8000000 and ebitda > 0)
                                     => (4.0 * ebitda <= 30000000)                                  [VIOLATION!]
 """)
+    story.append(PageBreak())
 
     # ---------------- CHAPTER 5: PURE-PYTHON DPLL(T) + RATIONAL SIMPLEX ----------------
     story.append(Paragraph("Chapter 5: Code Blueprint — Pure-Python DPLL(T), Rational Simplex &amp; Explainer", s_ch))
@@ -631,12 +632,14 @@ AUTO-SYNTHESIZED INVARIANTS:
     add_img(
         story,
         "assets/images/live_01_verifier_dashboard.png",
-        "Figure 5: Live Dashboard Header (app.py Lines 95-255) & Sidebar Engine Status (100% Test Acc / Macro F1)."
+        "Figure 5: Live Dashboard Header (app.py Lines 95-255) & Sidebar Engine Status (100% Test Acc / Macro F1).",
+        width_in=7.1
     )
     add_img(
         story,
         "assets/images/live_02_conflict_and_redline.png",
-        "Figure 6: Live 4-Step Verification Analysis (app.py Lines 286-357 & core/explainer.py Lines 33-48) with Exact Witness ($7,562,500)."
+        "Figure 6: Live 4-Step Verification Analysis (app.py L286-357 & explainer.py L33-48) — Witness $7,562,500.",
+        width_in=6.45
     )
 
     story.append(Paragraph("How You Can Master &amp; Explain This Entire Project in 30 Minutes (Exact File &amp; Line Tour):", s_h2))
