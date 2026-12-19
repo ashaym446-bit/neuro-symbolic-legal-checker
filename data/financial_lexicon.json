@@ -1,0 +1,185 @@
+{
+  "variables": {
+    "senior_debt": {
+      "var_type": "real",
+      "unit": "USD",
+      "description": "Consolidated Senior Indebtedness",
+      "synonyms": [
+        "consolidated senior indebtedness",
+        "senior secured debt",
+        "senior indebtedness",
+        "senior funded debt",
+        "aggregate senior debt",
+        "senior borrowings"
+      ]
+    },
+    "total_debt": {
+      "var_type": "real",
+      "unit": "USD",
+      "description": "Consolidated Total Indebtedness",
+      "synonyms": [
+        "consolidated total indebtedness",
+        "consolidated total debt",
+        "aggregate funded debt",
+        "total funded indebtedness",
+        "total indebtedness",
+        "total borrowings",
+        "aggregate indebtedness",
+        "consolidated indebtedness",
+        "total debt",
+        "funded debt"
+      ]
+    },
+    "ebitdar": {
+      "var_type": "real",
+      "unit": "USD",
+      "description": "Consolidated EBITDAR (Before Rent/Restructuring)",
+      "synonyms": [
+        "consolidated ebitdar",
+        "trailing ebitdar",
+        "adjusted ebitdar",
+        "ebitdar"
+      ]
+    },
+    "ebitda": {
+      "var_type": "real",
+      "unit": "USD",
+      "description": "Consolidated Trailing Twelve-Month EBITDA",
+      "synonyms": [
+        "consolidated ebitda",
+        "trailing twelve months consolidated ebitda",
+        "trailing twelve-month consolidated ebitda",
+        "adjusted consolidated ebitda",
+        "operating cash flow ebitda",
+        "trailing ebitda",
+        "ebitda"
+      ]
+    },
+    "interest_expense": {
+      "var_type": "real",
+      "unit": "USD",
+      "description": "Consolidated Interest Expense",
+      "synonyms": [
+        "consolidated interest expense",
+        "cash interest expense",
+        "net interest expense",
+        "annual interest charges",
+        "interest expense",
+        "interest charges"
+      ]
+    },
+    "fixed_charges": {
+      "var_type": "real",
+      "unit": "USD",
+      "description": "Consolidated Fixed Charges",
+      "synonyms": [
+        "consolidated fixed charges",
+        "total fixed charges",
+        "aggregate fixed charges",
+        "debt service charges",
+        "fixed charges",
+        "debt service"
+      ]
+    },
+    "unrestricted_cash": {
+      "var_type": "real",
+      "unit": "USD",
+      "description": "Unrestricted Cash and Cash Equivalents",
+      "synonyms": [
+        "unrestricted cash and cash equivalents",
+        "unrestricted liquid reserves",
+        "minimum cash liquidity",
+        "cash and cash equivalents",
+        "unrestricted cash",
+        "cash reserves",
+        "liquid cash"
+      ]
+    },
+    "net_worth": {
+      "var_type": "real",
+      "unit": "USD",
+      "description": "Consolidated Tangible Net Worth",
+      "synonyms": [
+        "consolidated tangible net worth",
+        "tangible net worth",
+        "minimum stockholders equity",
+        "consolidated net worth",
+        "shareholders equity"
+      ]
+    },
+    "capex": {
+      "var_type": "real",
+      "unit": "USD",
+      "description": "Annual Capital Expenditures",
+      "synonyms": [
+        "consolidated capital expenditures",
+        "annual capital expenditures",
+        "aggregate capex",
+        "capital expenditures",
+        "capex"
+      ]
+    },
+    "mandatory_grace_period_days": {
+      "var_type": "integer",
+      "unit": "Days",
+      "description": "Mandatory Cure / Grace Period in Business Days",
+      "synonyms": [
+        "absolute cure period",
+        "mandatory cure period",
+        "statutory cure window",
+        "mandatory grace period",
+        "grace period",
+        "cure period",
+        "cure window",
+        "remedy grace days"
+      ]
+    },
+    "acceleration_threshold_days": {
+      "var_type": "integer",
+      "unit": "Days",
+      "description": "Days of Non-Payment Before Immediate Acceleration",
+      "synonyms": [
+        "remains unpaid for",
+        "remain overdue for",
+        "continues uncured for",
+        "unpaid after",
+        "delinquent for",
+        "acceleration trigger days"
+      ]
+    }
+  },
+  "ratio_definitions": {
+    "consolidated senior leverage ratio": ["senior_debt", "ebitda"],
+    "senior leverage ratio": ["senior_debt", "ebitda"],
+    "consolidated leverage ratio": ["total_debt", "ebitda"],
+    "total net leverage ratio": ["total_debt", "ebitda"],
+    "total leverage ratio": ["total_debt", "ebitda"],
+    "leverage ratio": ["total_debt", "ebitda"],
+    "consolidated interest coverage ratio": ["ebitda", "interest_expense"],
+    "interest coverage ratio": ["ebitda", "interest_expense"],
+    "consolidated fixed charge coverage ratio": ["ebitdar", "fixed_charges"],
+    "fixed charge coverage ratio": ["ebitdar", "fixed_charges"],
+    "debt service coverage ratio": ["ebitda", "fixed_charges"]
+  },
+  "number_words": {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "twelve": 12,
+    "fourteen": 14,
+    "fifteen": 15,
+    "twenty": 20,
+    "twenty-five": 25,
+    "thirty": 30,
+    "forty-five": 45,
+    "sixty": 60,
+    "ninety": 90
+  }
+}

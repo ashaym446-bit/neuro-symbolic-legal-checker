@@ -1,16 +1,15 @@
-# Symbolic Reasoning Engine
-z3-solver>=4.12.0
+# Custom From-Scratch Neural Network Math (NumPy only - no external LLM APIs)
+numpy>=1.26.0
 
-# Neural / LLM Engine (Google Gemini SDK)
-google-genai>=0.1.1
-
-# Schema & Data Modeling
+# Schema & AST Data Modeling
 pydantic>=2.5.0
-python-dotenv>=1.0.0
 
-# Document Ingestion
+# PDF Document Ingestion & Report/Deck Generation
 pypdf>=4.0.0
+reportlab>=4.0.0
+python-pptx>=1.0.0
 
-# Web Dashboard & Visualization
+# Interactive Web Dashboard & Metrics Visualization
 streamlit>=1.35.0
 plotly>=5.20.0
+pandas>=2.0.0

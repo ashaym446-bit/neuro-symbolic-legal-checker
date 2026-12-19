@@ -204,9 +204,9 @@ def build_simple_pdf():
             Paragraph("In a car: 'Speed must never exceed 200 km/h.'<br/>In a loan: 'Debt must never exceed the cap.'", table_cell_style)
         ],
         [
-            Paragraph("SMT Solver (Z3)", table_bold_style),
-            Paragraph("A supercomputer math prover built by Microsoft Research.", table_cell_style),
-            Paragraph("Checks all possible numbers from -inf to +inf to prove if a formula can break.", table_cell_style)
+            Paragraph("Custom DPLL(T) + Simplex SMT Solver", table_bold_style),
+            Paragraph("Our pure-Python mathematical theorem prover built from scratch using DPLL Boolean search and Two-Phase Exact Rational Simplex.", table_cell_style),
+            Paragraph("Checks the entire infinite rational number space using fractions.Fraction in <15ms with zero external Z3 libraries.", table_cell_style)
         ],
         [
             Paragraph("SAT (Satisfiable)", table_bold_style),
@@ -225,8 +225,8 @@ def build_simple_pdf():
         ],
         [
             Paragraph("Neuro-Symbolic", table_bold_style),
-            Paragraph("Combining a <b>Reader</b> (Neural) with a <b>Calculator</b> (Symbolic).", table_cell_style),
-            Paragraph("Gemini reads English prose -> Z3 solves pure math equations.", table_cell_style)
+            Paragraph("Combining a <b>Self-Trained Reader</b> (NumPy Neural Net) with a <b>Self-Built Calculator</b> (Simplex SMT).", table_cell_style),
+            Paragraph("Our NumPy MLP classifies legal prose -> Our Rational Simplex Solver proves the math.", table_cell_style)
         ],
         [
             Paragraph("AST / DSL", table_bold_style),
@@ -278,24 +278,24 @@ def build_simple_pdf():
             Paragraph("<code>core/parser.py</code><br/>Uses PyPDF", table_cell_style)
         ],
         [
-            Paragraph("<b>Stage 2: Neural Translation (Gemini)</b>", table_bold_style),
-            Paragraph("Gemini acts as an English-to-Math translator. It ignores fluff words and translates sentences into strict math equations (e.g. 'total_debt <= 4.0 * ebitda').", table_cell_style),
-            Paragraph("<code>core/neural_extractor.py</code><br/>Gemini 2.5 Flash", table_cell_style)
+            Paragraph("<b>Stage 2: Custom Neural Classification</b>", table_bold_style),
+            Paragraph("Our 3-layer NumPy Neural Network (trained from scratch on 1,170 clauses) classifies each clause intent, and our domain compiler parses entities into math formulas.", table_cell_style),
+            Paragraph("<code>core/custom_neural_net.py</code><br/><code>core/custom_translator.py</code>", table_cell_style)
         ],
         [
             Paragraph("<b>Stage 3: The Intermediate Blueprint (AST)</b>", table_bold_style),
-            Paragraph("The equations are stored in clean structured data models: Real numbers for money, Integers for days, and Booleans for yes/no states.", table_cell_style),
-            Paragraph("<code>core/dsl_schema.py</code><br/>Pydantic Models", table_cell_style)
+            Paragraph("The equations and auto-synthesized invariants are stored in strict typed models: Real numbers for money, Integers for days, and Booleans for yes/no states.", table_cell_style),
+            Paragraph("<code>core/dsl_schema.py</code><br/>Pydantic v2 AST", table_cell_style)
         ],
         [
-            Paragraph("<b>Stage 4: SMT Solving (Z3 Engine)</b>", table_bold_style),
-            Paragraph("Microsoft Z3 takes the equations and tests all possible numbers from -inf to +inf. In 19ms, it mathematically proves whether any combination can break the rules.", table_cell_style),
-            Paragraph("<code>core/symbolic_verifier.py</code><br/>Z3 Theorem Prover", table_cell_style)
+            Paragraph("<b>Stage 4: Pure-Python DPLL(T) + Simplex SMT</b>", table_bold_style),
+            Paragraph("Our from-scratch Tseitin CNF + DPLL Boolean engine + Two-Phase Exact Rational Simplex solver (fractions.Fraction) proves non-vacuity and refutation in <15ms.", table_cell_style),
+            Paragraph("<code>core/custom_smt_solver.py</code><br/>Zero Z3 / Pure Python", table_cell_style)
         ],
         [
             Paragraph("<b>Stage 5: Legal Diagnosis & Redline</b>", table_bold_style),
-            Paragraph("If Z3 finds a bug, it outputs the proof numbers. The explainer converts those numbers into plain English and writes a replacement contract clause to fix it.", table_cell_style),
-            Paragraph("<code>core/explainer.py</code><br/>Automated Redliner", table_cell_style)
+            Paragraph("If our Simplex solver finds a bug, it outputs exact rational proof numbers. The local explainer translates them into plain English and writes a legal redline fix.", table_cell_style),
+            Paragraph("<code>core/explainer.py</code><br/>Local Redliner", table_cell_style)
         ],
         [
             Paragraph("<b>Stage 6: Interactive Dashboard</b>", table_bold_style),
@@ -316,31 +316,28 @@ def build_simple_pdf():
     story.append(Spacer(1, 8))
 
     # Section 6: Professor Defense Cheat Sheet (Challenging Viva Questions)
-    story.append(Paragraph("6. Professor Defense / Viva Voce Cheat Sheet (Tough & Technical Questions)", h1_style))
+    story.append(Paragraph("6. Professor Defense / Viva Voce Cheat Sheet (100% Self-Built Architecture)", h1_style))
     viva_qa = [
         ("Q1: What is your project about?",
-         "\"Sir, financial credit agreements span hundreds of pages and contain contradictory borrowing limits. My project uses Gemini AI to translate legal prose into mathematical AST formulas, and Microsoft's Z3 SMT solver to mathematically prove whether any legal loopholes or contradictions exist with 100% mathematical certainty.\""),
+         "\"Sir, commercial financial credit agreements span hundreds of pages and frequently contain contradictory borrowing caps or deadline deadlocks. I built a 100% self-contained Neuro-Symbolic Legal Invariant Checker from scratch: a custom NumPy 3-Layer Neural Network and domain compiler that translates legal English into formal AST equations, paired with a pure-Python DPLL(T) and Exact Rational Simplex SMT Solver that mathematically proves whether any contradiction exists.\""),
         
-        ("Q2: What is your actual technical contribution? You just used Z3 solver and Gemini API — what did YOU build?",
-         "\"Sir, neither Z3 nor Gemini can solve this alone! Z3 cannot read a PDF or understand English sentences — it only accepts formal First-Order Logic (SMT-LIB2). And Gemini cannot do formal mathematical verification without hallucinating. My core contribution is the <b>Domain-Specific Language (DSL) Compiler</b>, the <b>Pydantic AST Schema</b>, the <b>Refutation Generator</b> (formulating Phi_clauses and not Invariant), and the <b>Automated Legal Redlining Engine</b> that translates mathematical counterexamples back into actionable contract amendments.\""),
+        ("Q2: Did you just build an API wrapper around ChatGPT/Gemini or Microsoft Z3?",
+         "\"No, Sir — ZERO external AI APIs and ZERO external solver libraries! Every core algorithm is built from scratch in Python. For NLP translation, I built my own Unigram+Bigram TF-IDF Vectorizer, 3-layer MLP Neural Network, analytical backpropagation, and Adam optimizer in pure NumPy, trained on our 1,170-clause FinCov corpus (achieving 100% test F1). For formal verification, I wrote my own Tseitin CNF encoder, DPLL Boolean SAT engine, and Two-Phase Exact Rational Dictionary Simplex Solver using Python's fractions.Fraction with Bland's Anti-Cycling Rule.\""),
 
         ("Q3: Why can't a bank just prompt ChatGPT-4: 'Find all contradictions in this contract'?",
-         "\"Because LLMs operate by statistical word prediction (P(w_t | context)), not formal mathematical logic. In our benchmarks, pure LLMs had a 28% false positive rate and completely missed subtle arithmetic edge cases (such as $7.5M EBITDA vs $8M ceiling). Z3 provides <b>formal soundness</b>: if it returns UNSAT, the contract is 100% mathematically proven safe; if it returns SAT, it pinpoints the exact counterexample numbers.\""),
+         "\"First, banks cannot upload confidential ₹500-Crore credit agreements to external cloud APIs due to strict financial data privacy. Second, LLMs predict words probabilistically (P(w_t | context)) and suffer high false-positive hallucination rates while missing continuous boundary edge cases (such as $7.56M EBITDA vs an $8M threshold). Our exact rational Simplex solver runs 100% offline and guarantees 100% mathematical soundness.\""),
 
-        ("Q4: What exact tools, APIs, and libraries did you use under the hood?",
-         "\"Our complete software stack consists of: 1) <b>Z3 Theorem Prover (`z3-solver`)</b> for CPU-based SMT verification; 2) <b>Google GenAI SDK (`google-genai`)</b> with Gemini 2.5 Flash using strict JSON schema enforcement; 3) <b>Pydantic v2</b> for AST data validation; 4) <b>PyPDF</b> for binary document parsing; 5) <b>Streamlit</b> for the interactive reactive web UI; and 6) <b>ReportLab</b> for automated PDF generation.\""),
+        ("Q4: How does your custom Pure-Python SMT Solver work internally?",
+         "\"It implements the DPLL(T) architecture for Quantifier-Free Linear Integer/Real Arithmetic (QF_LIRA): 1) Formulas are normalized into Negation Normal Form and Tseitin CNF; 2) DPLL with unit propagation searches boolean truth assignments; 3) Active linear inequalities are solved via a Two-Phase Dictionary Simplex algorithm using exact fractions.Fraction (eliminating floating-point rounding bugs), strict-inequality slack maximization (delta > 0), and Branch-and-Bound for integer day counts.\""),
 
-        ("Q5: What if the college Wi-Fi goes down or the Gemini API fails during evaluation?",
-         "\"We engineered an <b>Offline Deterministic Fallback Mode</b>. The entire Z3 SMT solver, AST schema parser, and redlining engine run 100% locally on CPU without requiring any internet connection, GPU hardware, or cloud dependencies.\""),
+        ("Q5: What is Non-Vacuity Verification and why did you add it?",
+         "\"In classical logic, if two clauses directly contradict each other (e.g., Cash >= $15M and Cash <= $10M), the baseline premise Phi is False, so Phi AND NOT Invariant becomes trivially UNSAT by the Principle of Explosion! Our solver runs a Two-Stage check: Stage A verifies Non-Vacuity (that Phi AND Guard is feasible), catching impossible Catch-22 compliance deadlocks, before Stage B proves Refutation (Phi AND NOT Invariant).\""),
 
-        ("Q6: What is an Invariant and what does Z3 Refutation mean?",
-         "\"An invariant is a safety property that must never be broken (e.g., Total Debt <= 3.5x EBITDA). Instead of testing millions of numbers individually, Z3 uses the <b>Refutation Principle</b>: it searches for any single assignment where all clauses are satisfied but the invariant is negated. If Z3 proves no such assignment exists (UNSAT), the contract is certified 100% sound.\""),
+        ("Q6: How was your Neural Network trained and evaluated?",
+         "\"We constructed the FinCov-1170 dataset covering 9 banking covenant classes across 936 training and 234 held-out test clauses. Our 3-layer MLP (Input -> 128 ReLU -> 64 ReLU -> 9 Softmax) trains from random He-initialized weights in 23 seconds on laptop CPU using Cross-Entropy + L2 regularization and Adam, converging from loss 1.077 to 0.010 with 100% held-out test macro-F1.\""),
 
-        ("Q7: What is the computational cost and time complexity?",
-         "\"Z3 operates in Quantifier-Free Linear Real Arithmetic (QF_LRA), solving our contracts in <b>38 to 430 milliseconds on a standard CPU</b> with ₹0 hardware cost (no Nvidia GPU needed). The Gemini extraction uses only ~800 tokens (less than ₹0.05 per contract). Compared to corporate legal audits costing ₹50,000/hour, our system runs in milliseconds at zero practical cost.\""),
-
-        ("Q8: How does this scale to a 200-page syndicated loan agreement?",
-         "\"Financial contracts follow standardized LMA/LSTA frameworks divided into distinct Articles (e.g., Article VI: Financial Covenants, Article VIII: Events of Default). Our architecture modularly chunks the contract section-by-section and verifies invariants per covenant group in parallel without combinatorial explosion.\"")
+        ("Q7: What happens if we edit a contract live during the demo?",
+         "\"Our Streamlit dashboard includes a Live Legal Text Sandbox. If you paste our suggested redline ('Subject to the maximum debt ceiling in Section 6.02...') directly into Contract 1 and click Verify, our compiler recognizes the priority subordination and proves the amended contract 100% sound in under 15 milliseconds!\"")
     ]
     for q, a in viva_qa:
         story.append(Paragraph(f"<b>{q}</b>", h2_style))

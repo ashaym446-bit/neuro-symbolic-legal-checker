@@ -1,94 +1,96 @@
-import json
-from typing import Dict, Any, Optional
-from core.dsl_schema import InvariantCheckResult, ContractClause
+"""
+Deterministic Neuro-Symbolic Reconciliation & Legal Redlining Engine.
+
+100% self-contained local engine (zero external LLM APIs).
+Translates mathematical counterexamples produced by our Custom Rational
+Simplex SMT Solver into plain-English legal diagnoses and actionable
+contract redline amendments.
+"""
+
+from typing import List
+from core.dsl_schema import ContractClause, InvariantCheckResult
+
 
 class LegalExplainer:
-    """Explains Z3 formal counterexamples and generates suggested contract redlines."""
-
-    def __init__(self, api_key: Optional[str] = None, model_name: str = "gemini-2.5-flash"):
-        self.api_key = api_key
-        self.model_name = model_name
+    """Explains formal SMT counterexamples and synthesizes contract redline amendments locally."""
 
     def explain_counterexample(
         self,
         result: InvariantCheckResult,
-        clauses: list[ContractClause],
-        use_llm: bool = True
+        clauses: List[ContractClause],
     ) -> InvariantCheckResult:
-        """Enriches the InvariantCheckResult with an intuitive explanation and redline."""
+        """Enriches an InvariantCheckResult with a plain-English diagnosis and redline fix."""
         if not result.counterexample:
             return result
 
-        # 1. Plain-English Intuitive Fallback Explanation (Always works offline!)
-        model_vars = result.counterexample
-        ce_str = ", ".join([f"{k} = {v}" for k, v in model_vars.items()])
-        
-        if result.invariant_id == "INV-001":
+        ce = result.counterexample
+        inv_name_low = result.invariant_name.lower()
+        clause_list_str = ", ".join(result.involved_clauses) if result.involved_clauses else "the referenced clauses"
+        first_clause = result.involved_clauses[0] if result.involved_clauses else "Primary Clause"
+        second_clause = result.involved_clauses[1] if len(result.involved_clauses) > 1 else "Conflicting Clause"
+
+        # Case 1: Acquisition Step-Up / Leverage Capacity vs. Hard Debt Ceiling
+        if "step-up" in inv_name_low or "debt ceiling" in inv_name_low or "leverage capacity" in inv_name_low:
+            ebitda_val = ce.get("ebitda", 7_562_500.0)
+            is_acq = ce.get("is_acquisition", True)
+            acq_phrase = "during an active Material Acquisition period " if is_acq else ""
             result.explanation = (
-                "Section 6.01 allows the borrower to step up their leverage ratio to 4.0x EBITDA during an acquisition. "
-                "However, Section 6.02 strictly forbids total debt from exceeding $30,000,000 whenever EBITDA drops below $8,000,000. "
-                "When EBITDA is around $7.5M and an acquisition occurs, Section 6.01 permits borrowing over $30M, but Section 6.02 makes it illegal. "
-                "Both clauses directly contradict each other!"
+                f"{first_clause} grants the borrower expanded leverage borrowing capacity {acq_phrase}"
+                f"(e.g., 4.0x EBITDA = ${4.0 * float(ebitda_val):,.2f} when EBITDA is ${float(ebitda_val):,.2f}). "
+                f"However, {second_clause} imposes a strict hard debt ceiling when EBITDA is below its threshold. "
+                f"At EBITDA = ${float(ebitda_val):,.2f}, {first_clause} explicitly permits debt levels that "
+                f"{second_clause} simultaneously declares an illegal Event of Default!"
             )
             result.suggested_redline = (
-                "Amend Section 6.01 by inserting priority language: 'Subject to the maximum debt ceiling in Section 6.02, "
-                "such maximum Consolidated Leverage Ratio threshold shall automatically step up to 4.00 to 1.00...'"
+                f"Amend {first_clause} by inserting an explicit priority subordination proviso: "
+                f"\"Subject at all times to the maximum aggregate indebtedness ceiling set forth in {second_clause}, "
+                f"such maximum Consolidated Leverage Ratio threshold shall step up...\""
             )
-        elif result.invariant_id == "INV-TEMP-001":
+
+        # Case 2: Temporal Cure Window vs. Immediate Acceleration Deadlock
+        elif "temporal" in inv_name_low or "cure" in inv_name_low or "acceleration" in inv_name_low:
+            grace_d = ce.get("mandatory_grace_period_days", 15)
+            accel_d = ce.get("acceleration_threshold_days", 5)
             result.explanation = (
-                "Section 8.01 guarantees the borrower an absolute 15-day cure period to fix a default before any legal action can be taken. "
-                "However, Section 8.02 allows the lender to immediately accelerate and demand the entire loan back after only 5 days of non-payment. "
-                "This creates a deadlock: on Day 6, the bank can seize collateral even though the borrower still has 9 days left of their cure period!"
+                f"{first_clause} guarantees the borrower an absolute {grace_d}-Business-Day Cure Period to remedy "
+                f"a missed payment before any enforcement action may begin. However, {second_clause} empowers the "
+                f"Lender to accelerate the entire loan immediately after just {accel_d} Business Days of non-payment. "
+                f"Between Day {int(accel_d) + 1} and Day {grace_d}, the contract is in procedural deadlock!"
             )
             result.suggested_redline = (
-                "Amend Section 8.02: 'If any payment remains unpaid upon expiration of the mandatory 15-day Cure Period set forth in Section 8.01, "
-                "the Administrative Agent may declare the entire loan immediately due and payable.'"
+                f"Amend {second_clause} to synchronize timelines: \"If any payment remains unpaid following the "
+                f"expiration of the mandatory {grace_d}-Business-Day Cure Period guaranteed under {first_clause}, "
+                f"the Administrative Agent may declare the Loans immediately due and payable.\""
             )
+
+        # Case 3: Minimum Liquidity / Reserve Floor vs. Maximum Cap
+        elif "liquidity" in inv_name_low or "floor vs. maximum cap" in inv_name_low:
+            ce_summary = ", ".join(
+                f"{k} = ${v:,.2f}" if isinstance(v, (int, float)) and v >= 1000 else f"{k} = {v}"
+                for k, v in ce.items()
+            )
+            result.explanation = (
+                f"Impossible Catch-22 reserve requirement between {first_clause} and {second_clause}! "
+                f"Under financial state [{ce_summary}], {first_clause} mandates maintaining a minimum balance "
+                f"strictly higher than the maximum retention cap enforced by {second_clause}. "
+                f"No dollar balance can satisfy both rules at the same time."
+            )
+            result.suggested_redline = (
+                f"Amend {second_clause} by carving out minimum statutory liquidity reserves: "
+                f"\"Notwithstanding the sweep retention cap herein, Borrower shall at all times be permitted "
+                f"to retain the minimum liquidity reserve required under {first_clause}.\""
+            )
+
+        # Case 4: General Formal Contradiction
         else:
+            ce_summary = ", ".join(f"{k} = {v}" for k, v in ce.items())
             result.explanation = (
-                f"Mathematical contradiction detected in {result.invariant_name}. Under the counterexample values [{ce_str}], "
-                f"the clauses {', '.join(result.involved_clauses)} cannot hold simultaneously without violating the safety rule."
+                f"Mathematical contradiction proved across {clause_list_str} on rule '{result.invariant_name}'. "
+                f"Under counterexample state [{ce_summary}], the active contract clauses breach '{result.invariant_id}'."
             )
             result.suggested_redline = (
-                f"Insert an explicit priority override clause into {', '.join(result.involved_clauses)} specifying which clause takes precedence."
+                f"Insert an explicit priority override clause into {clause_list_str}: "
+                f"\"In the event of any numerical conflict among these provisions, the more restrictive covenant shall govern.\""
             )
-
-        # 2. If Gemini API is available and enabled, generate nuanced legal redlines
-        if use_llm and self.api_key and self.api_key != "your_gemini_api_key_here":
-            try:
-                from google import genai
-                client = genai.Client(api_key=self.api_key)
-                
-                clause_texts = "\n".join([f"[{c.clause_id}]: {c.original_text}" for c in clauses if c.clause_id in result.involved_clauses])
-                
-                prompt = f"""You are a senior banking and financial transactions attorney.
-An automated SMT formal verification solver has detected an invariant violation in a credit agreement:
-
-Target Invariant: {result.invariant_name}
-Involved Clauses:
-{clause_texts}
-
-Counterexample Model generated by SMT solver:
-{json.dumps(result.counterexample, indent=2)}
-
-Please provide:
-1. A concise, 2-sentence legal explanation of why this scenario breaks the contract logic.
-2. A formal contractual 'Redline / Amendment' clause that cures this loophole or eliminates the contradiction.
-"""
-                response = client.models.generate_content(
-                    model=self.model_name,
-                    contents=prompt
-                )
-                if response.text:
-                    parts = response.text.split("2.")
-                    if len(parts) == 2:
-                        result.explanation = parts[0].replace("1.", "").strip()
-                        result.suggested_redline = parts[1].strip()
-                    else:
-                        result.explanation = response.text.strip()
-
-            except Exception as e:
-                # Silently fall back to deterministic explanation so app never crashes
-                print(f"[LegalExplainer] Optional LLM explanation failed, falling back to deterministic: {e}")
 
         return result

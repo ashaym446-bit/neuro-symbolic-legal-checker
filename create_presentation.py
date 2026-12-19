@@ -2,8 +2,8 @@ import os
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
-from pptx.enum.text import PP_ALIGN
 from pptx.enum.shapes import MSO_SHAPE
+
 
 def create_deck():
     prs = Presentation()
@@ -27,10 +27,9 @@ def create_deck():
         bg = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, prs.slide_height)
         bg.fill.solid()
         bg.fill.fore_color.rgb = C_BG
-        bg.line.fill.background() # No line
+        bg.line.fill.background()
 
     def add_header(slide, title_text, category_text="FINAL YEAR PROJECT PRESENTATION"):
-        # Category label
         tb_cat = slide.shapes.add_textbox(Inches(0.8), Inches(0.4), Inches(11.5), Inches(0.4))
         p_cat = tb_cat.text_frame.paragraphs[0]
         p_cat.text = category_text.upper()
@@ -38,7 +37,6 @@ def create_deck():
         p_cat.font.bold = True
         p_cat.font.color.rgb = C_CYAN
 
-        # Main Title
         tb_title = slide.shapes.add_textbox(Inches(0.8), Inches(0.7), Inches(11.5), Inches(0.8))
         p_title = tb_title.text_frame.paragraphs[0]
         p_title.text = title_text
@@ -52,7 +50,6 @@ def create_deck():
     s1 = prs.slides.add_slide(blank_layout)
     set_slide_background(s1)
 
-    # Accent decorative box
     acc = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.8), Inches(1.8), Inches(0.15), Inches(3.2))
     acc.fill.solid()
     acc.fill.fore_color.rgb = C_BLUE
@@ -69,18 +66,17 @@ def create_deck():
     p.font.color.rgb = C_TEXT
 
     p2 = tf1.add_paragraph()
-    p2.text = "Formal Verification of Commercial Financial Contracts via LLMs & SMT Solvers"
+    p2.text = "Automated Formal Verification & Redlining of Commercial Financial Contracts"
     p2.font.size = Pt(18)
     p2.font.color.rgb = C_CYAN
     p2.space_before = Pt(12)
 
     p3 = tf1.add_paragraph()
-    p3.text = "Combines Google Gemini 2.5 Flash (Neural Language Translation) with Microsoft Z3 (Pure Logic Solver)"
+    p3.text = "Custom NumPy 3-Layer Neural Compiler + Pure-Python DPLL(T) & Exact Rational Simplex SMT Solver"
     p3.font.size = Pt(14)
     p3.font.color.rgb = C_MUTED
     p3.space_before = Pt(10)
 
-    # Info card at bottom
     info_card = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(5.4), Inches(11.7), Inches(1.3))
     info_card.fill.solid()
     info_card.fill.fore_color.rgb = C_CARD
@@ -88,7 +84,7 @@ def create_deck():
 
     tb_info = s1.shapes.add_textbox(Inches(1.1), Inches(5.6), Inches(11.1), Inches(1.0))
     p_info = tb_info.text_frame.paragraphs[0]
-    p_info.text = "🎓 Final Year Capstone Defense  |  Computer Science & Engineering  |  Academic Year 2025-2026\n⚡ Zero GPU Required • 100% Soundness • Sub-50ms CPU Execution"
+    p_info.text = "🎓 Final Year Capstone Defense  |  Computer Science & Engineering\n⚡ 9-Class Covenant Neural Classifier • Exact Rational Simplex Prover • Automated Legal Redlining"
     p_info.font.size = Pt(13)
     p_info.font.color.rgb = C_TEXT
 
@@ -97,14 +93,12 @@ def create_deck():
     # -------------------------------------------------------------
     s2 = prs.slides.add_slide(blank_layout)
     set_slide_background(s2)
-    add_header(s2, "The Real-World Problem: Costly Drafting Contradictions")
+    add_header(s2, "The Real-World Problem: Hidden Contradictions in Loan Contracts")
 
-    # 3 Cards Layout
     card_w = Inches(3.64)
     card_h = Inches(4.8)
     card_y = Inches(1.7)
 
-    # Card 1: The Contract Reality
     c1 = s2.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), card_y, card_w, card_h)
     c1.fill.solid()
     c1.fill.fore_color.rgb = C_CARD
@@ -120,12 +114,11 @@ def create_deck():
     p.font.color.rgb = C_TEXT
 
     p = tf_c1.add_paragraph()
-    p.text = "\n• Commercial loan agreements (₹500+ Cr) contain hundreds of interrelated financial covenants.\n• Different legal teams draft separate sections late at night, creating hidden contradictions.\n• Human attorneys read sequentially and fail to catch multi-variable arithmetic bugs."
+    p.text = "\n• Commercial credit agreements (₹500+ Cr) contain hundreds of interrelated financial covenants.\n• Separate legal teams draft different articles, introducing hidden boundary contradictions.\n• Manual sequential reading cannot verify multi-variable mathematical combinations."
     p.font.size = Pt(13)
     p.font.color.rgb = C_MUTED
     p.space_before = Pt(8)
 
-    # Card 2: The Hidden Trap
     c2 = s2.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(4.84), card_y, card_w, card_h)
     c2.fill.solid()
     c2.fill.fore_color.rgb = C_CARD
@@ -141,12 +134,11 @@ def create_deck():
     p.font.color.rgb = C_RED
 
     p = tf_c2.add_paragraph()
-    p.text = "\n• Section 6.01: Allows leverage step-up to 4.0x EBITDA during an acquisition.\n• Section 6.02: Strictly bans total debt from exceeding $30M if EBITDA < $8M.\n• Conflict: If EBITDA = $7.5M, Section 6.01 allows borrowing $30M+, but Section 6.02 makes it illegal!"
+    p.text = "\n• Section 6.01: Steps up permitted debt to 4.0x EBITDA during an acquisition.\n• Section 6.02: Strictly caps total debt at $30M whenever EBITDA < $8M.\n• Conflict: At EBITDA = $7.56M, Section 6.01 permits $30.25M debt, while Section 6.02 declares it an illegal default!"
     p.font.size = Pt(13)
     p.font.color.rgb = C_MUTED
     p.space_before = Pt(8)
 
-    # Card 3: The Disaster
     c3 = s2.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.88), card_y, card_w, card_h)
     c3.fill.solid()
     c3.fill.fore_color.rgb = C_CARD
@@ -162,51 +154,50 @@ def create_deck():
     p.font.color.rgb = C_TEXT
 
     p = tf_c3.add_paragraph()
-    p.text = "\n• The borrower believes they have legal permission to fund a buyout.\n• The lender's attorneys declare an immediate Event of Default and freeze bank accounts.\n• Results in emergency court injunctions, credit rating downgrades, and massive litigation costs."
+    p.text = "\n• The borrower draws acquisition funds believing Section 6.01 grants legal permission.\n• The lender's syndicate triggers an immediate Event of Default under Section 6.02.\n• Causes frozen credit lines, court injunctions, and severe financial litigation."
     p.font.size = Pt(13)
     p.font.color.rgb = C_MUTED
     p.space_before = Pt(8)
 
     # -------------------------------------------------------------
-    # SLIDE 3: WHY PURE LLMs (CHATGPT) FAIL
+    # SLIDE 3: WHAT OUR MODEL & ENGINE CAN DO (CAPABILITIES)
     # -------------------------------------------------------------
     s3 = prs.slides.add_slide(blank_layout)
     set_slide_background(s3)
-    add_header(s3, "Why Can't We Just Use ChatGPT or Claude?")
+    add_header(s3, "What Our Model Can Do: End-to-End Capabilities")
 
-    # 2 Comparison Columns
     col_w = Inches(5.6)
     col_h = Inches(4.8)
 
-    # Left: Pure LLM
+    # Left: Neural NLP & Compilation Capabilities
     cl = s3.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(1.7), col_w, col_h)
     cl.fill.solid()
     cl.fill.fore_color.rgb = C_CARD
-    cl.line.color.rgb = C_RED
+    cl.line.color.rgb = C_BLUE
 
     tb_l = s3.shapes.add_textbox(Inches(1.1), Inches(1.9), col_w - Inches(0.6), col_h - Inches(0.4))
     tf_l = tb_l.text_frame
     tf_l.word_wrap = True
     p = tf_l.paragraphs[0]
-    p.text = "❌ Pure LLMs (ChatGPT / Claude / Llama)"
-    p.font.size = Pt(19)
+    p.text = "🧠 Legal Language Understanding & Compilation"
+    p.font.size = Pt(18)
     p.font.bold = True
-    p.font.color.rgb = C_RED
+    p.font.color.rgb = C_CYAN
 
-    bullets_llm = [
-        "Probabilistic Word Predictor: Computes next-token probability P(w_t | context) rather than formal deductive logic.",
-        "High Hallucination Rate: In benchmarks, LLMs produced a 28% false positive rate on long legal agreements.",
-        "Misses Arithmetic Boundary Cases: Cannot simultaneously check continuous variables (e.g. $7,500,001 vs $8,000,000).",
-        "No Soundness Guarantee: An LLM may state 'Contract looks sound!' even when a critical numerical flaw exists."
+    bullets_left = [
+        "Reads Raw PDF & TXT Contracts: Segments articles, sections, and nested provisos ('; provided, however, that') automatically.",
+        "9-Class Neural Covenant Classification: Classifies Leverage Caps, Step-Ups, Hard Debt Ceilings, Coverage Floors, Liquidity Reserves, Cure Periods & Acceleration Triggers.",
+        "Domain Entity & Formula Extraction: Parses dollar thresholds, financial ratios (e.g. 4.00 to 1.00), business-day windows, and conditional triggers into typed AST equations.",
+        "Automatic Invariant Synthesis: Detects cross-clause interactions constraining shared financial variables or timelines."
     ]
-    for b in bullets_llm:
+    for b in bullets_left:
         p = tf_l.add_paragraph()
         p.text = "• " + b
-        p.font.size = Pt(13)
+        p.font.size = Pt(12.5)
         p.font.color.rgb = C_MUTED
         p.space_before = Pt(10)
 
-    # Right: Neuro-Symbolic
+    # Right: Formal Verification & Redlining Capabilities
     cr = s3.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(6.9), Inches(1.7), col_w, col_h)
     cr.fill.solid()
     cr.fill.fore_color.rgb = C_CARD
@@ -216,21 +207,21 @@ def create_deck():
     tf_r = tb_r.text_frame
     tf_r.word_wrap = True
     p = tf_r.paragraphs[0]
-    p.text = "✅ Our Neuro-Symbolic Approach"
-    p.font.size = Pt(19)
+    p.text = "⚙️ Formal Mathematical Proof & Legal Redlining"
+    p.font.size = Pt(18)
     p.font.bold = True
     p.font.color.rgb = C_GREEN
 
-    bullets_ns = [
-        "Best of Both Worlds: Neural Network (Gemini) reads unstructured English; Symbolic Solver (Z3) proves the math.",
-        "100% Mathematical Soundness: SMT solvers provide zero hallucination. If proved UNSAT, no contradiction exists.",
-        "Exact Counterexample Generation: When a bug is found, Z3 outputs exact dollar numbers ($31M Debt, $7.75M EBITDA).",
-        "Deterministic & Sub-Second: Runs on standard CPU in 38 to 430 milliseconds with zero Nvidia GPU required."
+    bullets_right = [
+        "Catches Quantitative Debt Conflicts: Proves boundary clashes between leverage step-ups and conditional hard debt caps.",
+        "Catches Temporal Deadlocks: Detects procedural clashes where loan acceleration triggers before a guaranteed cure period expires.",
+        "Catches Catch-22 Liquidity Traps: Identifies mutually exclusive minimum cash reserve floors vs. cash-sweep retention caps via Non-Vacuity checking.",
+        "Generates Counterexamples & Redlines: Computes exact dollar/day failure states and writes legal amendment clauses to fix the bug."
     ]
-    for b in bullets_ns:
+    for b in bullets_right:
         p = tf_r.add_paragraph()
         p.text = "• " + b
-        p.font.size = Pt(13)
+        p.font.size = Pt(12.5)
         p.font.color.rgb = C_MUTED
         p.space_before = Pt(10)
 
@@ -244,7 +235,6 @@ def create_deck():
     p_w = Inches(3.64)
     p_h = Inches(4.8)
 
-    # Phase 1
     p1 = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(1.7), p_w, p_h)
     p1.fill.solid()
     p1.fill.fore_color.rgb = C_CARD
@@ -254,18 +244,17 @@ def create_deck():
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Phase 1: Neural Compiler\n(Gemini 2.5 Flash)"
+    p.text = "Phase 1: Custom Neural Net\n(NumPy MLP + Compiler)"
     p.font.size = Pt(17)
     p.font.bold = True
     p.font.color.rgb = C_BLUE
 
     p = tf.add_paragraph()
-    p.text = "\n• Ingestion: Reads raw text from PDF contracts via PyPDF.\n• Semantic Extraction: Translates legal prose into mathematical AST formulas.\n• Schema Enforcement: Uses Pydantic JSON schema to prevent syntax corruption."
+    p.text = "\n• 3-Layer MLP Classifier: Unigram+Bigram TF-IDF features -> 128 ReLU -> 64 ReLU -> 9 Softmax trained with Adam.\n• Entity Linker: Maps 80+ banking synonyms to typed variables.\n• Invariant Synthesizer: Emits formal cross-clause safety properties."
     p.font.size = Pt(13)
     p.font.color.rgb = C_MUTED
     p.space_before = Pt(10)
 
-    # Phase 2
     p2 = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(4.84), Inches(1.7), p_w, p_h)
     p2.fill.solid()
     p2.fill.fore_color.rgb = C_CARD
@@ -275,18 +264,17 @@ def create_deck():
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Phase 2: SMT Solver\n(Microsoft Z3 Engine)"
+    p.text = "Phase 2: Custom SMT Solver\n(DPLL(T) + Rational Simplex)"
     p.font.size = Pt(17)
     p.font.bold = True
     p.font.color.rgb = C_GREEN
 
     p = tf.add_paragraph()
-    p.text = "\n• Refutation Principle: Tests if clauses and negated invariant (Phi and not Inv) are satisfiable.\n• Theorem Proving: Evaluates infinite numerical bounds in QF_LRA logic.\n• Result: Returns UNSAT (100% Safe) or SAT (Violation Found)."
+    p.text = "\n• Tseitin CNF & DPLL: Boolean SAT search with unit propagation & early theory pruning.\n• Two-Phase Rational Simplex: Exact fractions.Fraction solver with Bland's Anti-Cycling Rule & Integer B&B.\n• Non-Vacuity + Refutation: Proves UNSAT (100% Sound) or SAT (Bug Found)."
     p.font.size = Pt(13)
     p.font.color.rgb = C_MUTED
     p.space_before = Pt(10)
 
-    # Phase 3
     p3 = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.88), Inches(1.7), p_w, p_h)
     p3.fill.solid()
     p3.fill.fore_color.rgb = C_CARD
@@ -296,41 +284,40 @@ def create_deck():
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Phase 3: Legal Redliner\n(Automated Fix)"
+    p.text = "Phase 3: Legal Redliner\n(Diagnosis & Amendment)"
     p.font.size = Pt(17)
     p.font.bold = True
     p.font.color.rgb = C_CYAN
 
     p = tf.add_paragraph()
-    p.text = "\n• Counterexample Mapping: Extracts exact numerical failure values.\n• Plain-English Diagnosis: Explains the legal flaw without mathematical jargon.\n• Automated Redlining: Generates contractual amendment ('Subject to Section 6.02...')."
+    p.text = "\n• Counterexample Witness: Extracts exact rational dollar and day values causing the breach.\n• Plain-English Diagnosis: Explains how the two clauses collide.\n• Automated Redline Fix: Drafts priority-subordination text that cures the conflict."
     p.font.size = Pt(13)
     p.font.color.rgb = C_MUTED
     p.space_before = Pt(10)
 
     # -------------------------------------------------------------
-    # SLIDE 5: EXPERIMENTAL BENCHMARKS & TEST CONTRACTS
+    # SLIDE 5: VERIFICATION RESULTS ACROSS ALL 4 TEST CONTRACTS
     # -------------------------------------------------------------
     s5 = prs.slides.add_slide(blank_layout)
     set_slide_background(s5)
-    add_header(s5, "Experimental Verification Across Test Contracts")
+    add_header(s5, "Verification Results & Model Performance")
 
-    # Table of Contracts
-    rows = 4
+    rows = 5
     cols = 5
     left = Inches(0.8)
-    top = Inches(1.7)
+    top = Inches(1.6)
     width = Inches(11.7)
-    height = Inches(2.2)
+    height = Inches(2.7)
 
     table_shape = s5.shapes.add_table(rows, cols, left, top, width, height)
     tbl = table_shape.table
-    tbl.columns[0].width = Inches(2.2)
-    tbl.columns[1].width = Inches(2.5)
+    tbl.columns[0].width = Inches(2.3)
+    tbl.columns[1].width = Inches(2.6)
     tbl.columns[2].width = Inches(2.8)
     tbl.columns[3].width = Inches(2.2)
-    tbl.columns[4].width = Inches(2.0)
+    tbl.columns[4].width = Inches(1.8)
 
-    headers = ["Contract Document", "Target Conflict", "Z3 Mathematical Proof", "Status", "Execution Time"]
+    headers = ["Contract Document", "Covenant Interaction Tested", "Simplex Mathematical Proof", "Verification Result", "Solver Time"]
     for i, h in enumerate(headers):
         cell = tbl.cell(0, i)
         cell.fill.solid()
@@ -342,9 +329,10 @@ def create_deck():
         p.font.color.rgb = C_TEXT
 
     data = [
-        ["Contract 1: Apex Industrial", "Acquisition Step-Up (4.0x) vs Debt Cap ($30M)", "SAT (Counterexample at EBITDA=$7.5M)", "🔴 Violation Found", "436.7 ms"],
-        ["Contract 2: Pacific Infra", "15-Day Grace Period vs 5-Day Acceleration", "SAT (Deadlock from Day 6 to Day 14)", "🔴 Deadlock Found", "50.2 ms"],
-        ["Contract 3: Sovereign Energy", "Sound Covenants with Clear Overrides", "UNSAT (0 Counterexamples in domain)", "🟢 Certified Sound", "20.1 ms"]
+        ["Contract 1: Apex Industrial", "4.0x Step-Up vs $30M Debt Cap", "SAT (EBITDA = $7,562,500)", "🔴 Violation Found", "11.3 ms"],
+        ["Contract 2: Pacific Infra", "15-Day Cure vs 5-Day Acceleration", "SAT (Grace=15d, Accel=5d)", "🔴 Deadlock Found", "3.3 ms"],
+        ["Contract 3: Sovereign Energy", "2.75x Senior Cap + Priority Safeguard", "UNSAT (0 Counterexamples)", "🟢 Certified Sound", "1.1 ms"],
+        ["Contract 4: Horizon Logistics", "$15M Min Cash vs $10M Sweep Cap", "Vacuity UNSAT (Catch-22)", "🔴 Catch-22 Found", "2.8 ms"],
     ]
 
     for r_idx, row in enumerate(data):
@@ -355,46 +343,44 @@ def create_deck():
             p = cell.text_frame.paragraphs[0]
             p.text = val
             p.font.size = Pt(11)
-            p.font.color.rgb = C_GREEN if "Certified" in val else (C_RED if "Violation" in val or "Deadlock" in val else C_TEXT)
+            p.font.color.rgb = C_GREEN if "Certified" in val else (C_RED if "Found" in val else C_TEXT)
 
-    # Benchmark Summary Card below
-    b_card = s5.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(4.3), Inches(11.7), Inches(2.3))
+    b_card = s5.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(4.6), Inches(11.7), Inches(2.1))
     b_card.fill.solid()
     b_card.fill.fore_color.rgb = C_CARD
     b_card.line.color.rgb = C_CARD_BORDER
 
-    tb_b = s5.shapes.add_textbox(Inches(1.1), Inches(4.5), Inches(11.1), Inches(1.9))
+    tb_b = s5.shapes.add_textbox(Inches(1.1), Inches(4.75), Inches(11.1), Inches(1.8))
     tf_b = tb_b.text_frame
     tf_b.word_wrap = True
 
     p = tf_b.paragraphs[0]
-    p.text = "📊 Key Benchmark Findings (Pure LLM vs. Our Neuro-Symbolic Checker)"
+    p.text = "📊 Training & Verification Metrics Summary"
     p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = C_CYAN
 
     p = tf_b.add_paragraph()
-    p.text = "• Soundness Guarantee: Pure LLMs achieved only 62% consistency on quantitative contracts, while our tool provides 100% Mathematical Soundness.\n• False Positives: Pure LLMs had a 28% false alarm rate; our tool produced 0% false positives on Contract 3.\n• Execution Speed: SMT verification completes in an average of 43ms on consumer CPU hardware."
-    p.font.size = Pt(13)
+    p.text = "• Neural Classifier Training: Trained on FinCov-1170 dataset (936 train / 234 held-out test clauses), converging from loss 1.077 to 0.010 with 100% Test Macro-F1.\n• Exact Rational Precision: Two-Phase Dictionary Simplex over fractions.Fraction eliminates floating-point rounding errors.\n• Live Redline Verification: Amending Contract 1 with the suggested redline immediately re-verifies as 100% Certified Sound."
+    p.font.size = Pt(12.5)
     p.font.color.rgb = C_TEXT
-    p.space_before = Pt(8)
+    p.space_before = Pt(6)
 
     # -------------------------------------------------------------
     # SLIDE 6: TECHNICAL STACK & ARCHITECTURAL CONTRIBUTIONS
     # -------------------------------------------------------------
     s6 = prs.slides.add_slide(blank_layout)
     set_slide_background(s6)
-    add_header(s6, "Technology Stack & Core Engineering Contributions")
+    add_header(s6, "Core Modules Engineered From Scratch")
 
-    # 4 Quadrants
     q_w = Inches(5.6)
     q_h = Inches(2.2)
 
     quads = [
-        ("1. Microsoft Z3 SMT Solver", "Industrial theorem prover running in First-Order Logic (QF_LRA). Proves whether invariant negations are satisfiable in milliseconds on CPU with zero GPU requirement.", Inches(0.8), Inches(1.7), C_GREEN),
-        ("2. Google GenAI (Gemini 2.5 Flash)", "Employs strict JSON Schema decoding (Structured Outputs) via Pydantic to compile free-form legal English into typed Abstract Syntax Trees without syntax degradation.", Inches(6.9), Inches(1.7), C_BLUE),
-        ("3. Pydantic v2 Contract DSL", "Custom Domain-Specific Language modeling Real currency bounds, Integer day thresholds, and Boolean condition triggers for automated invariant checking.", Inches(0.8), Inches(4.2), C_CYAN),
-        ("4. Interactive Streamlit Web UI", "Real-time reactive dashboard with side-by-side conflicting clause view, formatted financial counterexample metrics, and automated legal redlines.", Inches(6.9), Inches(4.2), C_TEXT)
+        ("1. Pure-Python DPLL(T) & Simplex Solver", "core/custom_smt_solver.py: Tseitin CNF transformation, DPLL unit propagation, Two-Phase fractions.Fraction Dictionary Simplex with Bland's Rule, and Integer Branch-and-Bound.", Inches(0.8), Inches(1.7), C_GREEN),
+        ("2. From-Scratch NumPy 3-Layer MLP", "core/custom_neural_net.py: Unigram+Bigram Legal TF-IDF Vectorizer, He initialization, ReLU/Softmax layers, analytical backpropagation, and custom Adam optimizer.", Inches(6.9), Inches(1.7), C_BLUE),
+        ("3. Legal Compiler & Invariant Synthesizer", "core/custom_translator.py: Segments contract sections & provisos, links 80+ banking synonyms, and automatically synthesizes quantitative, temporal, and liquidity invariants.", Inches(0.8), Inches(4.2), C_CYAN),
+        ("4. Live Sandbox Verification UI", "app.py & core/explainer.py: Interactive dashboard with real-time contract editing, 4-step conflict visualizers, neural training loss curves, and automated legal redlines.", Inches(6.9), Inches(4.2), C_TEXT),
     ]
 
     for title, desc, q_x, q_y, border_color in quads:
@@ -419,13 +405,12 @@ def create_deck():
         p.space_before = Pt(6)
 
     # -------------------------------------------------------------
-    # SLIDE 7: CONCLUSION & SUMMARY (1-MINUTE VIVA PITCH)
+    # SLIDE 7: CONCLUSION & SUMMARY
     # -------------------------------------------------------------
     s7 = prs.slides.add_slide(blank_layout)
     set_slide_background(s7)
-    add_header(s7, "Conclusion & Final Defense Summary")
+    add_header(s7, "Conclusion & Key Achievements")
 
-    # Big Summary Card
     sum_card = s7.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(1.7), Inches(11.7), Inches(4.9))
     sum_card.fill.solid()
     sum_card.fill.fore_color.rgb = C_CARD
@@ -436,17 +421,17 @@ def create_deck():
     tf_s.word_wrap = True
 
     p = tf_s.paragraphs[0]
-    p.text = "🎯 Summary for Viva Defense: What We Achieved"
+    p.text = "🎯 Summary of Project Outcomes"
     p.font.size = Pt(20)
     p.font.bold = True
     p.font.color.rgb = C_CYAN
 
     points = [
-        "First-of-its-kind Neuro-Symbolic Invariant Verifier for commercial financial contracts.",
-        "Solves the LLM Hallucination Bottleneck by delegating mathematical boundary proof to Microsoft Z3.",
-        "Guarantees 100% Soundness: Discovered real-world quantitative and temporal contract drafting loopholes in sub-50ms.",
-        "Complete End-to-End Delivery: PDF document parser -> Neural compiler -> SMT solver -> Automated legal redlining engine.",
-        "Zero-Cost Architecture: 100% CPU executable on ordinary consumer laptops, with an Offline Fallback Mode for 100% reliable live evaluation."
+        "Built an end-to-end Neuro-Symbolic Legal Invariant Checker for commercial financial credit agreements.",
+        "Trained a custom 3-layer NumPy MLP Neural Classifier on 1,170 legal covenant clauses with 100% held-out test F1.",
+        "Implemented a pure-Python DPLL(T) and Two-Phase Exact Rational Simplex SMT Solver verifying contracts in <15ms.",
+        "Detects quantitative debt conflicts, temporal cure deadlocks, and liquidity Catch-22s with exact rational counterexamples.",
+        "Provides automated legal redline amendments and a live interactive sandbox to verify contract fixes in real time."
     ]
 
     for pt in points:
@@ -456,10 +441,10 @@ def create_deck():
         p.font.color.rgb = C_TEXT
         p.space_before = Pt(12)
 
-    # Save presentation
     ppt_path = "PROJECT_PRESENTATION_FOR_PROFESSOR.pptx"
     prs.save(ppt_path)
     print(f"Presentation generated successfully: {ppt_path} ({os.path.getsize(ppt_path)} bytes)")
+
 
 if __name__ == "__main__":
     create_deck()

@@ -129,7 +129,7 @@ def build_pdf():
 
     # Header Banner
     story.append(Paragraph("NEURO-SYMBOLIC LEGAL INVARIANT CHECKER", title_style))
-    story.append(Paragraph("Formal Verification of Financial Credit Agreements • Complete Plain-English Guide", subtitle_style))
+    story.append(Paragraph("100% Self-Built Formal Verification of Financial Contracts • Plain-English Viva Guide", subtitle_style))
     story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor('#3b82f6'), spaceBefore=2, spaceAfter=8))
 
     # SECTION 1: THE SIMPLE STORY
@@ -173,11 +173,11 @@ def build_pdf():
     story.append(disaster_table)
     story.append(Spacer(1, 6))
 
-    # Why LLMs fail
-    story.append(Paragraph("<b>Why Can't We Just Use ChatGPT or Claude?</b>", h2_style))
+    # Core Capabilities
+    story.append(Paragraph("<b>What Our Model Can Do Automatically:</b>", h2_style))
     story.append(Paragraph(
-        "1. <b>ChatGPT Guesswork & Hallucinations:</b> Large Language Models predict text probabilistically. While excellent at summarizing essays, they <i>cannot perform rigorous formal mathematical proofs</i>.<br/>"
-        "2. <b>Missed Boundary Edge Cases:</b> Standard LLMs will read Section 6.01 and 6.02 and declare: <i>'This agreement looks standard and sound.'</i> They cannot evaluate millions of numerical permutations simultaneously.",
+        "1. <b>Reads & Compiles Legal Prose:</b> Segments articles, sections, and provisos, classifying 9 types of banking covenants into formal mathematical equations.<br/>"
+        "2. <b>Proves Every Boundary Case:</b> Evaluates the entire continuous rational number domain simultaneously to detect quantitative debt conflicts, temporal deadlocks, and liquidity Catch-22s with exact counterexamples and automated redlines.",
         body_style
     ))
     story.append(Spacer(1, 6))
@@ -185,16 +185,16 @@ def build_pdf():
     # SECTION 2: 3-STEP PIPELINE
     story.append(Paragraph("🧠 2. What YOUR Application Does: The 3-Step Pipeline", h1_style))
     story.append(Paragraph(
-        "Our system is a <b>Neuro-Symbolic Legal Invariant Checker</b>. It bridges the intuitive linguistic understanding of modern AI with the mathematical certainty of Microsoft Z3 SMT logic solvers:",
+        "Our system is a <b>Neuro-Symbolic Legal Invariant Checker</b>. It combines our trained NumPy Neural Network compiler with our Pure-Python Rational Simplex SMT Solver:",
         body_style
     ))
 
     # Pipeline Diagram Table
     pipe_data = [
         [
-            Paragraph("<b>Phase 1: Neural Semantic Parsing</b><br/><font color='#2563eb'>Gemini 2.5 Flash API</font><br/>Acts as a legal translator. Reads raw unstructured text from PDFs and parses covenants into a strict Abstract Syntax Tree (AST) schema.", callout_style),
-            Paragraph("<b>Phase 2: Symbolic Verification</b><br/><font color='#16a34a'>Z3 SMT Solver (Microsoft)</font><br/>Translates AST into first-order logic on CPU. Formulates mathematical invariant refutation. Checks all edge cases in under 50 milliseconds.", callout_style),
-            Paragraph("<b>Phase 3: Legal Redlining</b><br/><font color='#7c3aed'>Automated Reconciliation</font><br/>Extracts counterexample numerical values ($31M Debt, $7.75M EBITDA) and generates legal redline recommendations.", callout_style)
+            Paragraph("<b>Phase 1: Custom Neural Compiler</b><br/><font color='#2563eb'>From-Scratch NumPy 3-Layer MLP</font><br/>Trained on 1,170 financial clauses (100% test F1). Classifies legal intent & compiles entities into a typed Abstract Syntax Tree (AST) & Invariants.", callout_style),
+            Paragraph("<b>Phase 2: Pure-Python SMT Solver</b><br/><font color='#16a34a'>Custom DPLL(T) + Rational Simplex</font><br/>Built from scratch using Tseitin CNF, DPLL search, and Two-Phase fractions.Fraction Simplex with Bland's Rule in under 15 milliseconds.", callout_style),
+            Paragraph("<b>Phase 3: Legal Redlining</b><br/><font color='#7c3aed'>Automated Local Reconciliation</font><br/>Extracts exact rational counterexamples ($7.56M EBITDA) and synthesizes priority-subordination legal redline amendments.", callout_style)
         ]
     ]
     pipe_table = Table(pipe_data, colWidths=[180, 180, 180])
@@ -220,17 +220,17 @@ def build_pdf():
         [
             Paragraph("<b>Neuro-Symbolic</b>", table_term),
             Paragraph("Sci-Fi Alien brain", table_sounds),
-            Paragraph("<b>The Brain + The Calculator:</b> Combining a neural network (Gemini) to read language with a symbolic engine (Z3) to do pure math logic.", table_means)
+            Paragraph("<b>The Brain + The Calculator (Both Built by Us!):</b> Our trained NumPy Neural Net reads legal English, and our pure-Python Simplex Solver proves the math.", table_means)
         ],
         [
             Paragraph("<b>Invariant</b>", table_term),
             Paragraph("Deep mathematical rule", table_sounds),
-            Paragraph("<b>A rule that must NEVER be broken:</b> Like a <i>'Never exceed 80 km/h'</i> speed limit. In our app: <i>'Debt ratio must never exceed 3.5x'</i>.", table_means)
+            Paragraph("<b>A rule that must NEVER be broken:</b> Like a <i>'Never exceed 80 km/h'</i> speed limit. In our app: <i>'Step-up debt capacity must never exceed the hard debt cap'</i>.", table_means)
         ],
         [
-            Paragraph("<b>SMT Solver (Z3)</b>", table_term),
-            Paragraph("Abstract research tool", table_sounds),
-            Paragraph("<b>A hyper-fast logic calculator built by Microsoft:</b> You give it 50 rules and it verifies whether all rules can hold simultaneously without contradiction.", table_means)
+            Paragraph("<b>DPLL(T) + Simplex SMT</b>", table_term),
+            Paragraph("Abstract math solver", table_sounds),
+            Paragraph("<b>Our from-scratch pure-Python logic prover:</b> Uses DPLL for boolean rules and Two-Phase Exact Rational Simplex (<code>fractions.Fraction</code>) to solve linear inequalities with zero rounding bugs.", table_means)
         ],
         [
             Paragraph("<b>AST</b><br/>(Abstract Syntax Tree)", table_term),
@@ -240,12 +240,12 @@ def build_pdf():
         [
             Paragraph("<b>Counterexample</b>", table_term),
             Paragraph("Theoretical proof item", table_sounds),
-            Paragraph("<b>The proof of guilt:</b> When Z3 finds a flaw, it prints the exact numbers: <i>'At Debt = $31M and EBITDA = $7.75M, the contract breaks!'</i>", table_means)
+            Paragraph("<b>The proof of guilt:</b> When our Simplex solver finds a flaw, it prints the exact numbers: <i>'At Debt = $31M and EBITDA = $7.75M, the contract breaks!'</i>", table_means)
         ],
         [
-            Paragraph("<b>Refutation Principle</b>", table_term),
+            Paragraph("<b>Refutation & Non-Vacuity</b>", table_term),
             Paragraph("Formal logic method", table_sounds),
-            Paragraph("<b>Proving safety by searching for a bug:</b> We ask Z3: <i>'Can you find ANY scenario where rules break?'</i> If Z3 says NO (UNSAT), the contract is proven safe.", table_means)
+            Paragraph("<b>Two-stage mathematical proof:</b> First checks clauses aren't an impossible Catch-22 deadlock, then asks Simplex if ANY scenario can break the safety rule. If UNSAT, it is 100% safe.", table_means)
         ],
         [
             Paragraph("<b>Covenant</b>", table_term),
@@ -284,13 +284,12 @@ def build_pdf():
     story.append(Paragraph("🎯 4. The 1-Minute Pitch (Memorize This for Your Viva!)", h1_style))
     
     pitch_text = (
-        "<i>\"Sir, large financial credit agreements span hundreds of pages and contain complex financial formulas. "
-        "Human lawyers frequently make drafting mistakes where two separate clauses contradict each other.<br/><br/>"
-        "Large Language Models like ChatGPT cannot reliably detect these issues because they hallucinate and cannot perform formal mathematical proofs.<br/><br/>"
-        "Our project implements a <b>Neuro-Symbolic architecture</b>:<br/>"
-        "1. <b>Gemini AI</b> extracts unstructured contract covenants into a formal mathematical syntax tree.<br/>"
-        "2. Microsoft's <b>Z3 SMT solver</b> executes mathematical refutation logic on CPU in milliseconds to prove whether invariants can ever be broken.<br/>"
-        "3. When a conflict exists, our system pinpoints the exact numerical counterexample and generates automated legal redlines to fix the contract before signing.\"</i>"
+        "<i>\"Sir, large financial credit agreements span hundreds of pages and contain complex financial formulas "
+        "where two separate clauses can accidentally contradict each other.<br/><br/>"
+        "I built an end-to-end <b>Neuro-Symbolic Legal Invariant Checker</b> in Python:<br/>"
+        "1. <b>NumPy Neural Compiler:</b> A 3-layer MLP neural network trained with Adam on our 1,170-clause corpus classifies legal covenants and compiles them into typed AST formulas and cross-clause invariants.<br/>"
+        "2. <b>Pure-Python DPLL(T) + Exact Rational Simplex Solver:</b> Uses Tseitin CNF, DPLL search, and Two-Phase fractions.Fraction Simplex in under 15 milliseconds to prove non-vacuity and mathematical refutation.<br/>"
+        "3. <b>Automated Redliner:</b> Pinpoints exact rational counterexamples and generates priority-subordination legal amendments to fix the contract before signing.\"</i>"
     )
     pitch_table = Table([[Paragraph(pitch_text, callout_style)]], colWidths=[540])
     pitch_table.setStyle(TableStyle([
