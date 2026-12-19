@@ -262,10 +262,10 @@ def create_rait_college_deck():
     s4 = prs.slides.add_slide(blank_layout)
     add_beamer_chrome(s4, 4, "Detailed Literature Survey")
     add_bullet_items(s4, [
-        ("LLMs in Legal NLP :", "Research shows transformer models (Brown et al., 2020) extract legal entities and clause structures fluently, yet rely on probabilistic prediction that hallucinates on strict arithmetic bounds."),
-        ("Symbolic Verification & SMT:", "Formal verification via DPLL(T) and Simplex Satisfiability Modulo Theories (de Moura & Bjorner, 2008) mathematically proves linear inequalities, though traditional solvers require manual formalization."),
-        ("Neuro-Symbolic AI Integration:", "Hybrid architectures (Garcez & Lamb, 2023) demonstrate that pairing neural language compilers with deterministic symbolic solvers unifies natural-language adaptability with formal soundness."),
-    ], top_in=1.65, font_pt=17, gap_in=0.28)
+        ("AI Language Models (Brown et al., 2020):", "Models like GPT can read contract text well, but they only guess word patterns — so they often make mistakes on exact numbers and limits."),
+        ("Math Logic Solvers (de Moura & Bjorner, 2008):", "SMT proof tools verify equations with 100% accuracy, but they cannot read plain English — someone must write every math rule by hand."),
+        ("Combining Both — Neuro-Symbolic AI (Garcez & Lamb, 2023):", "Pairing a neural reader (understands English) with a math solver (proves numbers) gives both easy reading and exact proof."),
+    ], top_in=1.65, font_pt=17.5, gap_in=0.30)
 
     # ---------------- SLIDE 5: PROBLEM STATEMENT ----------------
     s5 = prs.slides.add_slide(blank_layout)

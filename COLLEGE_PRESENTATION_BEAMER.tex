@@ -103,10 +103,10 @@
 % ==================== SLIDE 4: DETAILED LITERATURE SURVEY ====================
 \begin{frame}{Detailed Literature Survey}
   \begin{itemize}
-    \setlength\itemsep{1.0em}
-    \item \textbf{LLMs in Legal NLP:} Research shows that language models (Brown et al., 2020) effectively extract legal entities and clause structures, yet rely on probabilistic token prediction that suffers hallucinations on arithmetic bounds.
-    \item \textbf{Symbolic Verification \& SMT:} Formal methods using DPLL(T) and Simplex-based Satisfiability Modulo Theories (de Moura \& Bj\o{}rner, 2008) mathematically prove linear constraints and safety invariants, but require manual formalization.
-    \item \textbf{Neuro-Symbolic AI Integration:} Recent frameworks (Garcez \& Lamb, 2023) establish that combining neural language compilers with deterministic symbolic solvers achieves both linguistic flexibility and formal soundness.
+    \setlength\itemsep{1.05em}
+    \item \textbf{AI Language Models (Brown et al., 2020):} Models like GPT can read contract text well, but they only \textbf{guess word patterns} --- so they often make mistakes on exact numbers and limits.
+    \item \textbf{Math Logic Solvers (de Moura \& Bj\o{}rner, 2008):} SMT proof tools verify equations with \textbf{100\% accuracy}, but they cannot read plain English --- someone must write every math rule by hand.
+    \item \textbf{Combining Both --- Neuro-Symbolic AI (Garcez \& Lamb, 2023):} Pairing a \textbf{neural reader} (understands English) with a \textbf{math solver} (proves numbers) gives both easy reading and exact proof.
   \end{itemize}
 \end{frame}
 
