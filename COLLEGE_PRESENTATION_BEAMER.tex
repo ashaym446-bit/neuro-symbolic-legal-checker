@@ -1,0 +1,241 @@
+\documentclass[aspectratio=43]{beamer}
+
+% Exact RAIT / D. Y. Patil Beamer Theme:
+% Warsaw/Copenhagen split top bar + Madrid 3-box infolines footer + rounded unshadowed title + 3D ball bullets
+\usetheme{Warsaw}
+\usecolortheme{whale}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{title page}[default][colsep=-4bp,rounded=true]
+\setbeamertemplate{items}[ball]
+
+% Clean 3-column infolines footer matching college template
+\defbeamertemplate*{footline}{raitfooter}
+{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+    \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+% Remove gradient blur between headline and frametitle so content slides match crisp college template
+\setbeamertemplate{headline}
+{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.65ex,dp=1.125ex]{section in head/foot}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.65ex,dp=1.125ex]{subsection in head/foot}%
+    \end{beamercolorbox}%
+  }%
+  \vskip-2pt%
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+
+% Exact Color Tuning Matching College Beamer PDF
+\definecolor{RAITDarkNavy}{RGB}{25,25,89}
+\definecolor{RAITRoyalBlue}{RGB}{51,51,178}
+\setbeamercolor{section in head/foot}{bg=RAITDarkNavy,fg=white}
+\setbeamercolor{subsection in head/foot}{bg=RAITRoyalBlue,fg=white}
+\setbeamercolor{author in head/foot}{bg=RAITDarkNavy,fg=white}
+\setbeamercolor{title in head/foot}{bg=RAITRoyalBlue,fg=white}
+\setbeamercolor{date in head/foot}{bg=RAITDarkNavy,fg=white}
+\setbeamercolor{frametitle}{bg=RAITRoyalBlue,fg=white}
+\setbeamercolor{titlelike}{bg=RAITRoyalBlue,fg=white}
+\setbeamercolor{item}{fg=RAITDarkNavy}
+
+% Metadata (Keeping exact college page details except project title & December 2026)
+\title[Neuro-Symbolic Legal Invariant Checker]{Neuro-Symbolic Legal Invariant Checker}
+\subtitle{Major Project Topic Presentation}
+\author[]{By\\[0.4em]\textbf{Shailesh Modak, Atharva More, Ashay Macharla}\\[0.35em]{\small supervisor}\\[0.25em]\textbf{Dr. Deepali Patil}}
+\institute[]{
+  Department of Information Technology\\
+  Ramrao Adik Institute of Technology\\
+  D. Y. Patil Deemed to be University, Nerul, Navi Mumbai
+}
+\date[December 19, 2026]{December 2026}
+
+\begin{document}
+
+% ==================== SLIDE 1: TITLE SLIDE ====================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ==================== SLIDE 2: CONTENTS ====================
+\begin{frame}{Contents}
+  \begin{itemize}
+    \setlength\itemsep{0.6em}
+    \item Introduction
+    \item Detailed Literature Survey
+    \item Problem Statement
+    \item Gaps Observed
+    \item Objectives
+    \item Proposed System Architecture
+    \item Implementation \& Verification Results
+    \item Expected Outcomes \& Conclusion
+    \item References
+  \end{itemize}
+\end{frame}
+
+% ==================== SLIDE 3: INTRODUCTION ====================
+\begin{frame}{Introduction}
+  \begin{itemize}
+    \setlength\itemsep{1.0em}
+    \item \textbf{Neuro-Symbolic Legal Invariant Checker} is an automated formal verification system that detects mathematical and deadline contradictions inside commercial financial contracts.
+    \item It uses a \textbf{custom 3-layer NumPy MLP Neural Classifier} (trained on 1,170 labeled banking clauses) and domain grammar compiler to translate legal English into formal mathematical Abstract Syntax Trees (ASTs).
+    \item A \textbf{Pure-Python DPLL(T) and Exact Rational Simplex (\texttt{fractions.Fraction}) SMT Solver} proves cross-clause invariants locally on CPU in milliseconds, generating counterexamples and automated redlines.
+  \end{itemize}
+\end{frame}
+
+% ==================== SLIDE 4: DETAILED LITERATURE SURVEY ====================
+\begin{frame}{Detailed Literature Survey}
+  \begin{itemize}
+    \setlength\itemsep{1.0em}
+    \item \textbf{LLMs in Legal NLP:} Research shows that language models (Brown et al., 2020) effectively extract legal entities and clause structures, yet rely on probabilistic token prediction that suffers hallucinations on arithmetic bounds.
+    \item \textbf{Symbolic Verification \& SMT:} Formal methods using DPLL(T) and Simplex-based Satisfiability Modulo Theories (de Moura \& Bj\o{}rner, 2008) mathematically prove linear constraints and safety invariants, but require manual formalization.
+    \item \textbf{Neuro-Symbolic AI Integration:} Recent frameworks (Garcez \& Lamb, 2023) establish that combining neural language compilers with deterministic symbolic solvers achieves both linguistic flexibility and formal soundness.
+  \end{itemize}
+\end{frame}
+
+% ==================== SLIDE 5: PROBLEM STATEMENT ====================
+\begin{frame}{Problem Statement}
+  \begin{itemize}
+    \setlength\itemsep{0.6em}
+    \item Large corporate credit agreements (100+ pages) drafted across legal teams frequently contain conflicting borrowing limits and grace periods.
+    \item Pure LLM reviewers miss continuous arithmetic edge cases (e.g., $4.0\times$ acquisition step-up clashing with a $\$30\text{M}$ hard debt ceiling).
+    \item Uploading confidential loan contracts to external cloud APIs creates severe financial data-privacy exposure.
+  \end{itemize}
+
+  \vspace{0.9em}
+  \textbf{\large Problem Statement}\\
+  \vspace{0.35em}
+  Design and develop a self-contained \textbf{Neuro-Symbolic Legal Invariant Checker} capable of classifying financial covenants locally, compiling typed AST safety invariants, proving contradictions via exact rational SMT solving, and generating automated redline fixes.
+\end{frame}
+
+% ==================== SLIDE 6: GAPS OBSERVED ====================
+\begin{frame}{Gaps Observed}
+  \small
+  \begin{itemize}
+    \setlength\itemsep{0.42em}
+    \item \textbf{Probabilistic Uncertainty:} Standalone language models predict text instead of mathematically proving boundary compliance.
+    \item \textbf{Arithmetic \& Temporal Blindness:} Overlapping numerical thresholds and cure-vs-acceleration deadlocks go unnoticed in manual review.
+    \item \textbf{Vacuity / Catch-22 Trap:} Naive refutation provers suffer from the Principle of Explosion when rules contradict directly.
+    \item \textbf{External Black-Box Dependency:} Relying on cloud APIs or third-party solver binaries compromises banking privacy and transparency.
+  \end{itemize}
+
+  \vspace{0.55em}
+  \textbf{\normalsize Identified Gap}\\
+  \vspace{0.25em}
+  A local, privacy-preserving Neuro-Symbolic engine combining a custom neural covenant compiler, exact rational Simplex proving, non-vacuity checking, and automated redlining remains essential.
+\end{frame}
+
+% ==================== SLIDE 7: OBJECTIVES ====================
+\begin{frame}{Objectives}
+  \begin{itemize}
+    \setlength\itemsep{0.7em}
+    \item Build the \textbf{FinCov-1170} banking covenant dataset (9 classes, 936 train / 234 test) and an 80+ synonym financial lexicon.
+    \item Implement and train a \textbf{3-Layer NumPy MLP Neural Network} from scratch using TF-IDF normalization, analytical backpropagation, and Adam.
+    \item Engineer a \textbf{Legal-to-AST Compiler} with section/proviso segmentation and automatic cross-clause invariant synthesis.
+    \item Build a \textbf{Pure-Python DPLL(T) + Two-Phase Exact Rational Simplex SMT Solver} (\texttt{fractions.Fraction}, Bland's Rule, and Non-Vacuity checking).
+    \item Provide an interactive \textbf{Streamlit Dashboard} with live contract editing, counterexample proofs, and automated redlines.
+  \end{itemize}
+\end{frame}
+
+% ==================== SLIDE 8: PROPOSED SYSTEM ARCHITECTURE ====================
+\begin{frame}{Proposed System Architecture}
+  \begin{center}
+    \includegraphics[width=0.92\textwidth,height=0.55\textheight,keepaspectratio]{assets/images/diagram_1_full_architecture.png}
+  \end{center}
+  \vspace{0.15em}
+  \footnotesize
+  \begin{itemize}
+    \setlength\itemsep{0.35em}
+    \item \textbf{Stage 1--3 (Neural Compiler):} \texttt{custom\_neural\_net.py} and \texttt{custom\_translator.py} map raw legal clauses into typed Pydantic AST formulas and cross-clause invariants.
+    \item \textbf{Stage 4--6 (Symbolic Prover \& UI):} \texttt{custom\_smt\_solver.py} and \texttt{explainer.py} verify Non-Vacuity and Refutation on CPU in $<15\text{ ms}$.
+  \end{itemize}
+\end{frame}
+
+% ==================== SLIDE 9: IMPLEMENTATION & RESULTS ====================
+\begin{frame}{Implementation \& Verification Results}
+  \centering
+  \scriptsize
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.8cm} c@{}}
+    \toprule
+    \textbf{Contract Suite} & \textbf{Covenant Conflict Tested} & \textbf{Simplex Proof Result} & \textbf{Time} \\
+    \midrule
+    Apex Industrial & 4.0x Step-Up vs \$30M Cap & \textbf{SAT} (EBITDA=\$7.56M) & 11.3 ms \\
+    Pacific Infra & 15-Day Cure vs 5-Day Accel & \textbf{SAT} (Deadlock Day 6--15) & 3.3 ms \\
+    Sovereign Energy & 2.75x Cap + Priority Override & \textbf{UNSAT} (Certified Sound) & 1.1 ms \\
+    Horizon Logistics & \$15M Min Cash vs \$10M Cap & \textbf{Vacuity} (Catch-22 Found) & 2.8 ms \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  \small
+  \raggedright
+  \begin{itemize}
+    \setlength\itemsep{0.45em}
+    \item \textbf{Neural Classifier Evaluation:} Trained on 936 clauses, achieving \textbf{100.0\% Test Accuracy} and \textbf{100.0\% Macro-F1} across 234 unseen clauses.
+    \item \textbf{Redline Verification:} Applying the generated subordination redline to Contract 1 re-verifies at \textbf{0 violations (UNSAT)}.
+    \item \textbf{Automated Test Suite:} All 6 end-to-end tests (\texttt{tests/test\_verifier.py}) pass in \textbf{0.41 seconds} on CPU.
+  \end{itemize}
+\end{frame}
+
+% ==================== SLIDE 10: EXPECTED OUTCOMES & CONCLUSION ====================
+\begin{frame}{Expected Outcomes \& Conclusion}
+  \begin{itemize}
+    \setlength\itemsep{0.85em}
+    \item \textbf{Expected Outcomes:} Eliminates undetected financial covenant contradictions and temporal deadlocks prior to contract signing with zero GPU hardware or external cloud API costs.
+    \item \textbf{Zero-Hallucination Soundness:} Separating neural intent classification from exact rational Simplex solving guarantees mathematically verifiable audit proofs.
+    \item \textbf{Actionable Legal Workflow:} Pinpoints exact rational failure values and generates legal redline amendments verified live in an interactive workbench.
+    \item \textbf{Future Enhancements:} Support for multi-currency conversion covenants and automated multi-article cross-default graph checking.
+  \end{itemize}
+\end{frame}
+
+% ==================== SLIDE 11: REFERENCES ====================
+\begin{frame}{References}
+  \begin{thebibliography}{9}
+    \setlength\itemsep{0.6em}
+    \bibitem{dantzig1963}
+    G. B. Dantzig, \textit{Linear Programming and Extensions}, Princeton University Press, 1963.
+
+    \bibitem{demoura2008}
+    L. de Moura and N. Bj\o{}rner, ``Z3: An Efficient SMT Solver,'' \textit{TACAS}, Springer, 2008.
+
+    \bibitem{kingma2015}
+    D. P. Kingma and J. Ba, ``Adam: A Method for Stochastic Optimization,'' \textit{ICLR}, 2015.
+
+    \bibitem{brown2020}
+    T. Brown et al., ``Language Models are Few-Shot Learners,'' \textit{NeurIPS}, 2020.
+
+    \bibitem{garcez2023}
+    A. d'Avila Garcez and L. C. Lamb, ``Neurosymbolic AI: The 3rd Wave,'' \textit{Artificial Intelligence Review}, Springer, 2023.
+
+    \bibitem{jurafsky2023}
+    D. Jurafsky and J. H. Martin, \textit{Speech and Language Processing}, Pearson / Stanford Draft, 2023.
+  \end{thebibliography}
+\end{frame}
+
+% ==================== SLIDE 12: THANK YOU ====================
+\begin{frame}
+  \vfill
+  \begin{center}
+    {\Huge Thank You}
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}

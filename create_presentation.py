@@ -1,450 +1,432 @@
+"""
+Builds PROJECT_PRESENTATION_FOR_PROFESSOR.pptx matching the exact RAIT / D. Y. Patil
+LaTeX Beamer (Warsaw/Whale) college presentation template cleanly in 4:3 format.
+"""
+
 import os
+from PIL import Image, ImageDraw
 from pptx import Presentation
-from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import PP_ALIGN
+from pptx.util import Inches, Pt
 
 
-def create_deck():
+def generate_beamer_icons():
+    """Creates crisp 3D blue Beamer sphere bullet and reference paper icon PNGs."""
+    os.makedirs("assets/images", exist_ok=True)
+
+    # 1. 3D Shaded Navy/Blue Beamer Sphere Bullet (64x64 RGBA)
+    sz = 64
+    ball = Image.new("RGBA", (sz, sz), (255, 255, 255, 0))
+    px = ball.load()
+    cx, cy, r = 32.0, 32.0, 24.0
+    hx, hy = 23.0, 22.0  # Specular highlight center
+    for y in range(sz):
+        for x in range(sz):
+            dx, dy = x - cx, y - cy
+            dist = (dx * dx + dy * dy) ** 0.5
+            if dist <= r:
+                # Distance from highlight for 3D radial shading
+                hdist = ((x - hx) ** 2 + (y - hy) ** 2) ** 0.5 / (1.8 * r)
+                t = min(1.0, max(0.0, hdist))
+                red = int(215 * (1 - t) ** 2.2 + 22 * t)
+                grn = int(225 * (1 - t) ** 2.2 + 28 * t)
+                blu = int(255 * (1 - t) ** 1.4 + 105 * t)
+                alpha = 255 if dist <= r - 1.2 else int(255 * max(0.0, (r - dist) / 1.2))
+                px[x, y] = (red, grn, blu, alpha)
+    ball_path = "assets/images/beamer_ball_bullet.png"
+    ball.save(ball_path)
+
+    # 2. Small Academic Reference Paper Icon matching Beamer's bibliography icon
+    doc_img = Image.new("RGBA", (48, 56), (255, 255, 255, 0))
+    d = ImageDraw.Draw(doc_img)
+    d.rectangle([4, 4, 42, 52], fill="#faf8e8", outline="#334155", width=3)
+    d.line([11, 16, 35, 16], fill="#64748b", width=3)
+    d.line([11, 24, 35, 24], fill="#64748b", width=3)
+    d.line([11, 32, 35, 32], fill="#64748b", width=3)
+    d.rectangle([11, 39, 25, 45], fill="#8b5cf6")
+    d.rectangle([27, 39, 35, 45], fill="#d97706")
+    doc_path = "assets/images/beamer_doc_icon.png"
+    doc_img.save(doc_path)
+
+    return ball_path, doc_path
+
+
+def create_rait_college_deck():
+    ball_icon, doc_icon = generate_beamer_icons()
+
     prs = Presentation()
-    prs.slide_width = Inches(13.333)
+    # Classic Beamer 4:3 Slide Dimensions (10 x 7.5 in)
+    prs.slide_width = Inches(10.0)
     prs.slide_height = Inches(7.5)
 
-    # Color Palette
-    C_BG = RGBColor(15, 23, 42)          # Deep Navy Slate #0f172a
-    C_CARD = RGBColor(30, 41, 59)        # Card Slate #1e293b
-    C_CARD_BORDER = RGBColor(51, 65, 85) # Slate 700 #334155
-    C_BLUE = RGBColor(37, 99, 235)       # Royal Blue #2563eb
-    C_CYAN = RGBColor(56, 189, 248)      # Cyan Accent #38bdf8
-    C_GREEN = RGBColor(34, 197, 94)      # Emerald Green #22c55e
-    C_RED = RGBColor(239, 68, 68)        # Coral Red #ef4444
-    C_TEXT = RGBColor(248, 250, 252)     # Off-white
-    C_MUTED = RGBColor(148, 163, 184)    # Light Slate
+    # Exact College Beamer Color Palette
+    C_DARK_NAVY = RGBColor(25, 25, 89)    # #191959
+    C_ROYAL_BLUE = RGBColor(51, 51, 178)  # #3333B2
+    C_BLACK = RGBColor(15, 23, 42)        # Clean dark text
+    C_WHITE = RGBColor(255, 255, 255)
+    C_REF_BLUE = RGBColor(46, 48, 146)    # Citation text blue
 
+    FONT_UI = "Calibri"
+    SHORT_TITLE = "Neuro-Symbolic Legal Invariant Checker"
+    FOOTER_DATE = "December 19, 2026"
+    TOTAL_SLIDES = 12
     blank_layout = prs.slide_layouts[6]
 
-    def set_slide_background(slide):
+    def add_beamer_chrome(slide, slide_num: int, header_title: str = None):
+        # Pure white background
         bg = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, prs.slide_height)
         bg.fill.solid()
-        bg.fill.fore_color.rgb = C_BG
+        bg.fill.fore_color.rgb = C_WHITE
         bg.line.fill.background()
 
-    def add_header(slide, title_text, category_text="FINAL YEAR PROJECT PRESENTATION"):
-        tb_cat = slide.shapes.add_textbox(Inches(0.8), Inches(0.4), Inches(11.5), Inches(0.4))
-        p_cat = tb_cat.text_frame.paragraphs[0]
-        p_cat.text = category_text.upper()
-        p_cat.font.size = Pt(11)
-        p_cat.font.bold = True
-        p_cat.font.color.rgb = C_CYAN
+        # Top split progress bar (50% Dark Navy, 50% Royal Blue)
+        top_l = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(5.0), Inches(0.28))
+        top_l.fill.solid()
+        top_l.fill.fore_color.rgb = C_DARK_NAVY
+        top_l.line.fill.background()
 
-        tb_title = slide.shapes.add_textbox(Inches(0.8), Inches(0.7), Inches(11.5), Inches(0.8))
-        p_title = tb_title.text_frame.paragraphs[0]
-        p_title.text = title_text
-        p_title.font.size = Pt(24)
-        p_title.font.bold = True
-        p_title.font.color.rgb = C_TEXT
+        top_r = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(5.0), 0, Inches(5.0), Inches(0.28))
+        top_r.fill.solid()
+        top_r.fill.fore_color.rgb = C_ROYAL_BLUE
+        top_r.line.fill.background()
 
-    # -------------------------------------------------------------
-    # SLIDE 1: TITLE SLIDE
-    # -------------------------------------------------------------
+        # Header Bar on content slides
+        if header_title:
+            hdr = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, Inches(0.28), Inches(10.0), Inches(0.86))
+            hdr.fill.solid()
+            hdr.fill.fore_color.rgb = C_ROYAL_BLUE
+            hdr.line.fill.background()
+
+            tb = slide.shapes.add_textbox(Inches(0.32), Inches(0.38), Inches(9.3), Inches(0.68))
+            p = tb.text_frame.paragraphs[0]
+            p.text = header_title
+            p.font.name = FONT_UI
+            p.font.size = Pt(24)
+            p.font.color.rgb = C_WHITE
+
+        # Bottom 3-Column Beamer Footer Bar
+        foot_y = Inches(7.17)
+        foot_h = Inches(0.33)
+
+        f1 = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, foot_y, Inches(3.333), foot_h)
+        f1.fill.solid()
+        f1.fill.fore_color.rgb = C_DARK_NAVY
+        f1.line.fill.background()
+
+        f2 = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(3.333), foot_y, Inches(3.334), foot_h)
+        f2.fill.solid()
+        f2.fill.fore_color.rgb = C_ROYAL_BLUE
+        f2.line.fill.background()
+        tf2 = f2.text_frame
+        tf2.margin_top = Pt(2)
+        tf2.margin_bottom = Pt(2)
+        p2 = tf2.paragraphs[0]
+        p2.alignment = PP_ALIGN.CENTER
+        p2.text = SHORT_TITLE
+        p2.font.name = FONT_UI
+        p2.font.size = Pt(11.5)
+        p2.font.color.rgb = C_WHITE
+
+        f3 = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(6.667), foot_y, Inches(3.333), foot_h)
+        f3.fill.solid()
+        f3.fill.fore_color.rgb = C_DARK_NAVY
+        f3.line.fill.background()
+        tf3 = f3.text_frame
+        tf3.margin_top = Pt(2)
+        tf3.margin_bottom = Pt(2)
+        tf3.margin_right = Pt(12)
+        p3 = tf3.paragraphs[0]
+        p3.alignment = PP_ALIGN.RIGHT
+        p3.text = f"{FOOTER_DATE}        {slide_num} / {TOTAL_SLIDES}"
+        p3.font.name = FONT_UI
+        p3.font.size = Pt(11.5)
+        p3.font.color.rgb = C_WHITE
+
+    def add_bullet_items(slide, items, top_in=1.55, left_in=0.65, width_in=8.8, font_pt=17.5, gap_in=0.22):
+        cur_y = top_in
+        for item in items:
+            # Draw Beamer 3D sphere bullet icon
+            slide.shapes.add_picture(ball_icon, Inches(left_in), Inches(cur_y + 0.08), width=Inches(0.18), height=Inches(0.18))
+
+            tb = slide.shapes.add_textbox(Inches(left_in + 0.30), Inches(cur_y), Inches(width_in - 0.30), Inches(0.95))
+            tf = tb.text_frame
+            tf.word_wrap = True
+            tf.margin_top = 0
+            p = tf.paragraphs[0]
+
+            if isinstance(item, tuple):
+                lead, body = item
+                r1 = p.add_run()
+                r1.text = lead + " "
+                r1.font.name = FONT_UI
+                r1.font.size = Pt(font_pt)
+                r1.font.bold = True
+                r1.font.color.rgb = C_BLACK
+
+                r2 = p.add_run()
+                r2.text = body
+                r2.font.name = FONT_UI
+                r2.font.size = Pt(font_pt)
+                r2.font.color.rgb = C_BLACK
+                char_len = len(lead) + len(body) + 1
+            else:
+                p.text = item
+                p.font.name = FONT_UI
+                p.font.size = Pt(font_pt)
+                p.font.color.rgb = C_BLACK
+                char_len = len(item)
+
+            est_lines = max(1, (char_len // 66) + 1)
+            cur_y += est_lines * (font_pt / 44.0) + gap_in
+        return cur_y
+
+    # ---------------- SLIDE 1: TITLE SLIDE ----------------
     s1 = prs.slides.add_slide(blank_layout)
-    set_slide_background(s1)
+    add_beamer_chrome(s1, 1)
 
-    acc = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.8), Inches(1.8), Inches(0.15), Inches(3.2))
-    acc.fill.solid()
-    acc.fill.fore_color.rgb = C_BLUE
-    acc.line.fill.background()
+    tbox = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.22), Inches(0.95), Inches(9.56), Inches(1.48))
+    tbox.adjustments[0] = 0.06
+    tbox.fill.solid()
+    tbox.fill.fore_color.rgb = C_ROYAL_BLUE
+    tbox.line.fill.background()
 
-    tb1 = s1.shapes.add_textbox(Inches(1.2), Inches(1.7), Inches(11.0), Inches(3.5))
-    tf1 = tb1.text_frame
-    tf1.word_wrap = True
+    tf_t = tbox.text_frame
+    tf_t.word_wrap = True
+    tf_t.margin_top = Pt(18)
+    p = tf_t.paragraphs[0]
+    p.alignment = PP_ALIGN.CENTER
+    p.text = "Neuro-Symbolic Legal Invariant Checker"
+    p.font.name = FONT_UI
+    p.font.size = Pt(28)
+    p.font.color.rgb = C_WHITE
 
-    p = tf1.paragraphs[0]
-    p.text = "NEURO-SYMBOLIC LEGAL INVARIANT CHECKER"
-    p.font.size = Pt(32)
-    p.font.bold = True
-    p.font.color.rgb = C_TEXT
+    p_sub = tf_t.add_paragraph()
+    p_sub.alignment = PP_ALIGN.CENTER
+    p_sub.space_before = Pt(10)
+    p_sub.text = "Major Project Topic Presentation"
+    p_sub.font.name = FONT_UI
+    p_sub.font.size = Pt(19)
+    p_sub.font.color.rgb = C_WHITE
 
-    p2 = tf1.add_paragraph()
-    p2.text = "Automated Formal Verification & Redlining of Commercial Financial Contracts"
-    p2.font.size = Pt(18)
-    p2.font.color.rgb = C_CYAN
-    p2.space_before = Pt(12)
+    meta_tb = s1.shapes.add_textbox(Inches(0.6), Inches(2.75), Inches(8.8), Inches(4.1))
+    mtf = meta_tb.text_frame
+    mtf.word_wrap = True
 
-    p3 = tf1.add_paragraph()
-    p3.text = "Custom NumPy 3-Layer Neural Compiler + Pure-Python DPLL(T) & Exact Rational Simplex SMT Solver"
-    p3.font.size = Pt(14)
-    p3.font.color.rgb = C_MUTED
-    p3.space_before = Pt(10)
+    meta_lines = [
+        ("By", False, 16, 4),
+        ("Shailesh Modak, Atharva More, Ashay Macharla", True, 17, 10),
+        ("supervisor", False, 15, 6),
+        ("Dr. Deepali Patil", True, 17, 12),
+        ("Department of Information Technology", False, 16, 6),
+        ("Ramrao Adik Institute of Technology", False, 16, 6),
+        ("D. Y. Patil Deemed to be University, Nerul, Navi Mumbai", False, 16, 14),
+        ("December 2026", False, 16, 4),
+    ]
+    for idx, (txt, is_b, sz_pt, sp) in enumerate(meta_lines):
+        mp = mtf.paragraphs[0] if idx == 0 else mtf.add_paragraph()
+        mp.alignment = PP_ALIGN.CENTER
+        mp.space_before = Pt(sp)
+        mp.text = txt
+        mp.font.name = FONT_UI
+        mp.font.size = Pt(sz_pt)
+        mp.font.bold = is_b
+        mp.font.color.rgb = C_BLACK
 
-    info_card = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(5.4), Inches(11.7), Inches(1.3))
-    info_card.fill.solid()
-    info_card.fill.fore_color.rgb = C_CARD
-    info_card.line.color.rgb = C_CARD_BORDER
-
-    tb_info = s1.shapes.add_textbox(Inches(1.1), Inches(5.6), Inches(11.1), Inches(1.0))
-    p_info = tb_info.text_frame.paragraphs[0]
-    p_info.text = "🎓 Final Year Capstone Defense  |  Computer Science & Engineering\n⚡ 9-Class Covenant Neural Classifier • Exact Rational Simplex Prover • Automated Legal Redlining"
-    p_info.font.size = Pt(13)
-    p_info.font.color.rgb = C_TEXT
-
-    # -------------------------------------------------------------
-    # SLIDE 2: THE PROBLEM (WHY LOAN CONTRACTS FAIL)
-    # -------------------------------------------------------------
+    # ---------------- SLIDE 2: CONTENTS ----------------
     s2 = prs.slides.add_slide(blank_layout)
-    set_slide_background(s2)
-    add_header(s2, "The Real-World Problem: Hidden Contradictions in Loan Contracts")
+    add_beamer_chrome(s2, 2, "Contents")
+    add_bullet_items(s2, [
+        "Introduction",
+        "Detailed Literature Survey",
+        "Problem Statement",
+        "Gaps Observed",
+        "Objectives",
+        "Proposed System Architecture",
+        "Implementation & Verification Results",
+        "Expected Outcomes & Conclusion",
+        "References",
+    ], top_in=1.6, font_pt=18, gap_in=0.14)
 
-    card_w = Inches(3.64)
-    card_h = Inches(4.8)
-    card_y = Inches(1.7)
-
-    c1 = s2.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), card_y, card_w, card_h)
-    c1.fill.solid()
-    c1.fill.fore_color.rgb = C_CARD
-    c1.line.color.rgb = C_CARD_BORDER
-
-    tb_c1 = s2.shapes.add_textbox(Inches(1.0), card_y + Inches(0.2), card_w - Inches(0.4), card_h - Inches(0.4))
-    tf_c1 = tb_c1.text_frame
-    tf_c1.word_wrap = True
-    p = tf_c1.paragraphs[0]
-    p.text = "📄 100+ Page Contracts"
-    p.font.size = Pt(18)
-    p.font.bold = True
-    p.font.color.rgb = C_TEXT
-
-    p = tf_c1.add_paragraph()
-    p.text = "\n• Commercial credit agreements (₹500+ Cr) contain hundreds of interrelated financial covenants.\n• Separate legal teams draft different articles, introducing hidden boundary contradictions.\n• Manual sequential reading cannot verify multi-variable mathematical combinations."
-    p.font.size = Pt(13)
-    p.font.color.rgb = C_MUTED
-    p.space_before = Pt(8)
-
-    c2 = s2.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(4.84), card_y, card_w, card_h)
-    c2.fill.solid()
-    c2.fill.fore_color.rgb = C_CARD
-    c2.line.color.rgb = C_RED
-
-    tb_c2 = s2.shapes.add_textbox(Inches(5.04), card_y + Inches(0.2), card_w - Inches(0.4), card_h - Inches(0.4))
-    tf_c2 = tb_c2.text_frame
-    tf_c2.word_wrap = True
-    p = tf_c2.paragraphs[0]
-    p.text = "⚠️ Real Drafting Bug"
-    p.font.size = Pt(18)
-    p.font.bold = True
-    p.font.color.rgb = C_RED
-
-    p = tf_c2.add_paragraph()
-    p.text = "\n• Section 6.01: Steps up permitted debt to 4.0x EBITDA during an acquisition.\n• Section 6.02: Strictly caps total debt at $30M whenever EBITDA < $8M.\n• Conflict: At EBITDA = $7.56M, Section 6.01 permits $30.25M debt, while Section 6.02 declares it an illegal default!"
-    p.font.size = Pt(13)
-    p.font.color.rgb = C_MUTED
-    p.space_before = Pt(8)
-
-    c3 = s2.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.88), card_y, card_w, card_h)
-    c3.fill.solid()
-    c3.fill.fore_color.rgb = C_CARD
-    c3.line.color.rgb = C_CARD_BORDER
-
-    tb_c3 = s2.shapes.add_textbox(Inches(9.08), card_y + Inches(0.2), card_w - Inches(0.4), card_h - Inches(0.4))
-    tf_c3 = tb_c3.text_frame
-    tf_c3.word_wrap = True
-    p = tf_c3.paragraphs[0]
-    p.text = "💥 Multi-Crore Impact"
-    p.font.size = Pt(18)
-    p.font.bold = True
-    p.font.color.rgb = C_TEXT
-
-    p = tf_c3.add_paragraph()
-    p.text = "\n• The borrower draws acquisition funds believing Section 6.01 grants legal permission.\n• The lender's syndicate triggers an immediate Event of Default under Section 6.02.\n• Causes frozen credit lines, court injunctions, and severe financial litigation."
-    p.font.size = Pt(13)
-    p.font.color.rgb = C_MUTED
-    p.space_before = Pt(8)
-
-    # -------------------------------------------------------------
-    # SLIDE 3: WHAT OUR MODEL & ENGINE CAN DO (CAPABILITIES)
-    # -------------------------------------------------------------
+    # ---------------- SLIDE 3: INTRODUCTION ----------------
     s3 = prs.slides.add_slide(blank_layout)
-    set_slide_background(s3)
-    add_header(s3, "What Our Model Can Do: End-to-End Capabilities")
+    add_beamer_chrome(s3, 3, "Introduction")
+    add_bullet_items(s3, [
+        ("Neuro-Symbolic Legal Invariant Checker", "is a formal verification engine that automatically detects mathematical and deadline contradictions inside commercial financial credit agreements."),
+        "It uses a custom 3-layer NumPy MLP Neural Classifier (trained on 1,170 labeled banking clauses) and a domain grammar compiler to translate unstructured legal English into formal Abstract Syntax Trees (ASTs).",
+        "A Pure-Python DPLL(T) and Exact Rational Simplex (fractions.Fraction) SMT Solver verifies cross-clause safety invariants locally on CPU in milliseconds, generating counterexamples and automated legal redlines.",
+    ], top_in=1.7, font_pt=17.5, gap_in=0.32)
 
-    col_w = Inches(5.6)
-    col_h = Inches(4.8)
-
-    # Left: Neural NLP & Compilation Capabilities
-    cl = s3.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(1.7), col_w, col_h)
-    cl.fill.solid()
-    cl.fill.fore_color.rgb = C_CARD
-    cl.line.color.rgb = C_BLUE
-
-    tb_l = s3.shapes.add_textbox(Inches(1.1), Inches(1.9), col_w - Inches(0.6), col_h - Inches(0.4))
-    tf_l = tb_l.text_frame
-    tf_l.word_wrap = True
-    p = tf_l.paragraphs[0]
-    p.text = "🧠 Legal Language Understanding & Compilation"
-    p.font.size = Pt(18)
-    p.font.bold = True
-    p.font.color.rgb = C_CYAN
-
-    bullets_left = [
-        "Reads Raw PDF & TXT Contracts: Segments articles, sections, and nested provisos ('; provided, however, that') automatically.",
-        "9-Class Neural Covenant Classification: Classifies Leverage Caps, Step-Ups, Hard Debt Ceilings, Coverage Floors, Liquidity Reserves, Cure Periods & Acceleration Triggers.",
-        "Domain Entity & Formula Extraction: Parses dollar thresholds, financial ratios (e.g. 4.00 to 1.00), business-day windows, and conditional triggers into typed AST equations.",
-        "Automatic Invariant Synthesis: Detects cross-clause interactions constraining shared financial variables or timelines."
-    ]
-    for b in bullets_left:
-        p = tf_l.add_paragraph()
-        p.text = "• " + b
-        p.font.size = Pt(12.5)
-        p.font.color.rgb = C_MUTED
-        p.space_before = Pt(10)
-
-    # Right: Formal Verification & Redlining Capabilities
-    cr = s3.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(6.9), Inches(1.7), col_w, col_h)
-    cr.fill.solid()
-    cr.fill.fore_color.rgb = C_CARD
-    cr.line.color.rgb = C_GREEN
-
-    tb_r = s3.shapes.add_textbox(Inches(7.2), Inches(1.9), col_w - Inches(0.6), col_h - Inches(0.4))
-    tf_r = tb_r.text_frame
-    tf_r.word_wrap = True
-    p = tf_r.paragraphs[0]
-    p.text = "⚙️ Formal Mathematical Proof & Legal Redlining"
-    p.font.size = Pt(18)
-    p.font.bold = True
-    p.font.color.rgb = C_GREEN
-
-    bullets_right = [
-        "Catches Quantitative Debt Conflicts: Proves boundary clashes between leverage step-ups and conditional hard debt caps.",
-        "Catches Temporal Deadlocks: Detects procedural clashes where loan acceleration triggers before a guaranteed cure period expires.",
-        "Catches Catch-22 Liquidity Traps: Identifies mutually exclusive minimum cash reserve floors vs. cash-sweep retention caps via Non-Vacuity checking.",
-        "Generates Counterexamples & Redlines: Computes exact dollar/day failure states and writes legal amendment clauses to fix the bug."
-    ]
-    for b in bullets_right:
-        p = tf_r.add_paragraph()
-        p.text = "• " + b
-        p.font.size = Pt(12.5)
-        p.font.color.rgb = C_MUTED
-        p.space_before = Pt(10)
-
-    # -------------------------------------------------------------
-    # SLIDE 4: THE NEURO-SYMBOLIC PIPELINE (OUR ARCHITECTURE)
-    # -------------------------------------------------------------
+    # ---------------- SLIDE 4: DETAILED LITERATURE SURVEY ----------------
     s4 = prs.slides.add_slide(blank_layout)
-    set_slide_background(s4)
-    add_header(s4, "System Architecture: 3-Stage Neuro-Symbolic Pipeline")
+    add_beamer_chrome(s4, 4, "Detailed Literature Survey")
+    add_bullet_items(s4, [
+        ("LLMs in Legal NLP :", "Research shows transformer models (Brown et al., 2020) extract legal entities and clause structures fluently, yet rely on probabilistic prediction that hallucinates on strict arithmetic bounds."),
+        ("Symbolic Verification & SMT:", "Formal verification via DPLL(T) and Simplex Satisfiability Modulo Theories (de Moura & Bjorner, 2008) mathematically proves linear inequalities, though traditional solvers require manual formalization."),
+        ("Neuro-Symbolic AI Integration:", "Hybrid architectures (Garcez & Lamb, 2023) demonstrate that pairing neural language compilers with deterministic symbolic solvers unifies natural-language adaptability with formal soundness."),
+    ], top_in=1.65, font_pt=17, gap_in=0.28)
 
-    p_w = Inches(3.64)
-    p_h = Inches(4.8)
-
-    p1 = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(1.7), p_w, p_h)
-    p1.fill.solid()
-    p1.fill.fore_color.rgb = C_CARD
-    p1.line.color.rgb = C_BLUE
-
-    tb = s4.shapes.add_textbox(Inches(1.0), Inches(1.9), p_w - Inches(0.4), p_h - Inches(0.4))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    p = tf.paragraphs[0]
-    p.text = "Phase 1: Custom Neural Net\n(NumPy MLP + Compiler)"
-    p.font.size = Pt(17)
-    p.font.bold = True
-    p.font.color.rgb = C_BLUE
-
-    p = tf.add_paragraph()
-    p.text = "\n• 3-Layer MLP Classifier: Unigram+Bigram TF-IDF features -> 128 ReLU -> 64 ReLU -> 9 Softmax trained with Adam.\n• Entity Linker: Maps 80+ banking synonyms to typed variables.\n• Invariant Synthesizer: Emits formal cross-clause safety properties."
-    p.font.size = Pt(13)
-    p.font.color.rgb = C_MUTED
-    p.space_before = Pt(10)
-
-    p2 = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(4.84), Inches(1.7), p_w, p_h)
-    p2.fill.solid()
-    p2.fill.fore_color.rgb = C_CARD
-    p2.line.color.rgb = C_GREEN
-
-    tb = s4.shapes.add_textbox(Inches(5.04), Inches(1.9), p_w - Inches(0.4), p_h - Inches(0.4))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    p = tf.paragraphs[0]
-    p.text = "Phase 2: Custom SMT Solver\n(DPLL(T) + Rational Simplex)"
-    p.font.size = Pt(17)
-    p.font.bold = True
-    p.font.color.rgb = C_GREEN
-
-    p = tf.add_paragraph()
-    p.text = "\n• Tseitin CNF & DPLL: Boolean SAT search with unit propagation & early theory pruning.\n• Two-Phase Rational Simplex: Exact fractions.Fraction solver with Bland's Anti-Cycling Rule & Integer B&B.\n• Non-Vacuity + Refutation: Proves UNSAT (100% Sound) or SAT (Bug Found)."
-    p.font.size = Pt(13)
-    p.font.color.rgb = C_MUTED
-    p.space_before = Pt(10)
-
-    p3 = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.88), Inches(1.7), p_w, p_h)
-    p3.fill.solid()
-    p3.fill.fore_color.rgb = C_CARD
-    p3.line.color.rgb = C_CYAN
-
-    tb = s4.shapes.add_textbox(Inches(9.08), Inches(1.9), p_w - Inches(0.4), p_h - Inches(0.4))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    p = tf.paragraphs[0]
-    p.text = "Phase 3: Legal Redliner\n(Diagnosis & Amendment)"
-    p.font.size = Pt(17)
-    p.font.bold = True
-    p.font.color.rgb = C_CYAN
-
-    p = tf.add_paragraph()
-    p.text = "\n• Counterexample Witness: Extracts exact rational dollar and day values causing the breach.\n• Plain-English Diagnosis: Explains how the two clauses collide.\n• Automated Redline Fix: Drafts priority-subordination text that cures the conflict."
-    p.font.size = Pt(13)
-    p.font.color.rgb = C_MUTED
-    p.space_before = Pt(10)
-
-    # -------------------------------------------------------------
-    # SLIDE 5: VERIFICATION RESULTS ACROSS ALL 4 TEST CONTRACTS
-    # -------------------------------------------------------------
+    # ---------------- SLIDE 5: PROBLEM STATEMENT ----------------
     s5 = prs.slides.add_slide(blank_layout)
-    set_slide_background(s5)
-    add_header(s5, "Verification Results & Model Performance")
+    add_beamer_chrome(s5, 5, "Problem Statement")
+    end_y = add_bullet_items(s5, [
+        "Large corporate credit agreements (100+ pages) drafted across legal teams often contain conflicting debt covenants.",
+        "Standalone LLM reviewers fail to prove continuous boundary contradictions (e.g. 4.0x acquisition step-up vs $30M debt ceiling).",
+        "Uploading confidential credit contracts to external cloud APIs compromises financial data privacy.",
+    ], top_in=1.55, font_pt=17, gap_in=0.18)
 
-    rows = 5
-    cols = 5
-    left = Inches(0.8)
-    top = Inches(1.6)
-    width = Inches(11.7)
-    height = Inches(2.7)
+    ps_tb = s5.shapes.add_textbox(Inches(0.65), Inches(max(end_y + 0.15, 4.45)), Inches(8.8), Inches(2.2))
+    pstf = ps_tb.text_frame
+    pstf.word_wrap = True
+    p_h = pstf.paragraphs[0]
+    p_h.text = "Problem Statement"
+    p_h.font.name = FONT_UI
+    p_h.font.size = Pt(19)
+    p_h.font.bold = True
+    p_h.font.color.rgb = C_BLACK
 
-    table_shape = s5.shapes.add_table(rows, cols, left, top, width, height)
-    tbl = table_shape.table
-    tbl.columns[0].width = Inches(2.3)
-    tbl.columns[1].width = Inches(2.6)
-    tbl.columns[2].width = Inches(2.8)
-    tbl.columns[3].width = Inches(2.2)
-    tbl.columns[4].width = Inches(1.8)
+    p_b = pstf.add_paragraph()
+    p_b.space_before = Pt(8)
+    p_b.text = "Design and develop a self-contained Neuro-Symbolic Legal Invariant Checker capable of classifying financial covenants locally, compiling typed AST safety invariants, proving contradictions via exact rational SMT solving, and generating automated redline fixes."
+    p_b.font.name = FONT_UI
+    p_b.font.size = Pt(16.5)
+    p_b.font.color.rgb = C_BLACK
 
-    headers = ["Contract Document", "Covenant Interaction Tested", "Simplex Mathematical Proof", "Verification Result", "Solver Time"]
-    for i, h in enumerate(headers):
-        cell = tbl.cell(0, i)
-        cell.fill.solid()
-        cell.fill.fore_color.rgb = C_BLUE
-        p = cell.text_frame.paragraphs[0]
-        p.text = h
-        p.font.size = Pt(12)
-        p.font.bold = True
-        p.font.color.rgb = C_TEXT
+    # ---------------- SLIDE 6: GAPS OBSERVED ----------------
+    s6 = prs.slides.add_slide(blank_layout)
+    add_beamer_chrome(s6, 6, "Gaps Observed")
+    end_y6 = add_bullet_items(s6, [
+        ("Probabilistic Uncertainty:", "Standalone language models predict text instead of mathematically proving boundary compliance."),
+        ("Arithmetic & Temporal Blindness:", "Overlapping numerical thresholds and cure-vs-acceleration deadlocks go unnoticed manually."),
+        ("Vacuity / Catch-22 Trap:", "Naive refutation provers suffer from the Principle of Explosion when rules contradict directly."),
+        ("External Black-Box Dependency:", "Relying on cloud APIs or external solver binaries compromises banking privacy and transparency."),
+    ], top_in=1.45, font_pt=16, gap_in=0.14)
 
-    data = [
-        ["Contract 1: Apex Industrial", "4.0x Step-Up vs $30M Debt Cap", "SAT (EBITDA = $7,562,500)", "🔴 Violation Found", "11.3 ms"],
-        ["Contract 2: Pacific Infra", "15-Day Cure vs 5-Day Acceleration", "SAT (Grace=15d, Accel=5d)", "🔴 Deadlock Found", "3.3 ms"],
-        ["Contract 3: Sovereign Energy", "2.75x Senior Cap + Priority Safeguard", "UNSAT (0 Counterexamples)", "🟢 Certified Sound", "1.1 ms"],
-        ["Contract 4: Horizon Logistics", "$15M Min Cash vs $10M Sweep Cap", "Vacuity UNSAT (Catch-22)", "🔴 Catch-22 Found", "2.8 ms"],
+    gp_tb = s6.shapes.add_textbox(Inches(0.65), Inches(max(end_y6 + 0.12, 4.8)), Inches(8.8), Inches(2.0))
+    gtf = gp_tb.text_frame
+    gtf.word_wrap = True
+    pg_h = gtf.paragraphs[0]
+    pg_h.text = "Identified Gap"
+    pg_h.font.name = FONT_UI
+    pg_h.font.size = Pt(19)
+    pg_h.font.bold = True
+    pg_h.font.color.rgb = C_BLACK
+
+    pg_b = gtf.add_paragraph()
+    pg_b.space_before = Pt(6)
+    pg_b.text = "A local, privacy-preserving Neuro-Symbolic engine combining a custom neural covenant compiler, exact rational Simplex proving, non-vacuity checking, and automated redlining remains essential."
+    pg_b.font.name = FONT_UI
+    pg_b.font.size = Pt(16)
+    pg_b.font.color.rgb = C_BLACK
+
+    # ---------------- SLIDE 7: OBJECTIVES ----------------
+    s7 = prs.slides.add_slide(blank_layout)
+    add_beamer_chrome(s7, 7, "Objectives")
+    add_bullet_items(s7, [
+        "Construct the FinCov-1170 banking covenant dataset (9 classes, 936 train / 234 test) and an 80+ synonym financial lexicon.",
+        "Implement and train a 3-Layer NumPy MLP Neural Network from scratch using TF-IDF normalization, backprop, and Adam.",
+        "Engineer a Legal-to-AST Compiler with section/proviso segmentation and automatic cross-clause invariant synthesis.",
+        "Build a Pure-Python DPLL(T) + Two-Phase Exact Rational Simplex SMT Solver (fractions.Fraction, Bland's Rule, Non-Vacuity).",
+        "Deliver an interactive Streamlit Dashboard with live contract editing, counterexample proofs, and automated redlines.",
+    ], top_in=1.55, font_pt=16.5, gap_in=0.18)
+
+    # ---------------- SLIDE 8: PROPOSED SYSTEM ARCHITECTURE ----------------
+    s8 = prs.slides.add_slide(blank_layout)
+    add_beamer_chrome(s8, 8, "Proposed System Architecture")
+    if os.path.exists("assets/images/diagram_1_full_architecture.png"):
+        s8.shapes.add_picture("assets/images/diagram_1_full_architecture.png", Inches(1.1), Inches(1.32), width=Inches(7.8), height=Inches(4.38))
+    add_bullet_items(s8, [
+        ("Stage 1–3 (Neural Compiler):", "custom_neural_net.py and custom_translator.py map raw clauses into typed Pydantic AST formulas."),
+        ("Stage 4–6 (Symbolic Prover & UI):", "custom_smt_solver.py and explainer.py prove Non-Vacuity & Refutation in <15 ms."),
+    ], top_in=5.82, left_in=0.55, width_in=8.9, font_pt=14, gap_in=0.06)
+
+    # ---------------- SLIDE 9: IMPLEMENTATION & RESULTS ----------------
+    s9 = prs.slides.add_slide(blank_layout)
+    add_beamer_chrome(s9, 9, "Implementation & Verification Results")
+
+    tbl_shape = s9.shapes.add_table(5, 4, Inches(0.65), Inches(1.42), Inches(8.7), Inches(2.5))
+    tbl = tbl_shape.table
+    tbl.columns[0].width = Inches(2.05)
+    tbl.columns[1].width = Inches(2.75)
+    tbl.columns[2].width = Inches(2.75)
+    tbl.columns[3].width = Inches(1.15)
+
+    rows_data = [
+        ["Contract Suite", "Covenant Conflict Tested", "Simplex Proof Result", "Time"],
+        ["Apex Industrial", "4.0x Step-Up vs $30M Cap", "SAT (EBITDA=$7.56M)", "11.3 ms"],
+        ["Pacific Infra", "15-Day Cure vs 5-Day Accel", "SAT (Deadlock Day 6–15)", "3.3 ms"],
+        ["Sovereign Energy", "2.75x Cap + Priority Override", "UNSAT (Certified Sound)", "1.1 ms"],
+        ["Horizon Logistics", "$15M Min Cash vs $10M Cap", "Vacuity (Catch-22 Found)", "2.8 ms"],
     ]
-
-    for r_idx, row in enumerate(data):
-        for c_idx, val in enumerate(row):
-            cell = tbl.cell(r_idx + 1, c_idx)
+    for r_i, row_vals in enumerate(rows_data):
+        for c_i, val in enumerate(row_vals):
+            cell = tbl.cell(r_i, c_i)
             cell.fill.solid()
-            cell.fill.fore_color.rgb = C_CARD
+            cell.fill.fore_color.rgb = C_ROYAL_BLUE if r_i == 0 else (RGBColor(244, 246, 252) if r_i % 2 == 0 else C_WHITE)
             p = cell.text_frame.paragraphs[0]
             p.text = val
-            p.font.size = Pt(11)
-            p.font.color.rgb = C_GREEN if "Certified" in val else (C_RED if "Found" in val else C_TEXT)
+            p.font.name = FONT_UI
+            p.font.size = Pt(13 if r_i == 0 else 12)
+            p.font.bold = (r_i == 0 or c_i == 0)
+            p.font.color.rgb = C_WHITE if r_i == 0 else C_BLACK
 
-    b_card = s5.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(4.6), Inches(11.7), Inches(2.1))
-    b_card.fill.solid()
-    b_card.fill.fore_color.rgb = C_CARD
-    b_card.line.color.rgb = C_CARD_BORDER
+    add_bullet_items(s9, [
+        ("Neural Classifier Evaluation:", "Trained on 936 clauses, achieving 100.0% Test Accuracy & Macro-F1 across 234 unseen clauses."),
+        ("Redline Verification:", "Applying the generated subordination redline to Contract 1 re-verifies at 0 violations (UNSAT)."),
+        ("Automated Test Suite:", "All 6 end-to-end tests (tests/test_verifier.py) pass in 0.41 seconds on CPU."),
+    ], top_in=4.35, font_pt=15.5, gap_in=0.16)
 
-    tb_b = s5.shapes.add_textbox(Inches(1.1), Inches(4.75), Inches(11.1), Inches(1.8))
-    tf_b = tb_b.text_frame
-    tf_b.word_wrap = True
+    # ---------------- SLIDE 10: EXPECTED OUTCOMES & CONCLUSION ----------------
+    s10 = prs.slides.add_slide(blank_layout)
+    add_beamer_chrome(s10, 10, "Expected Outcomes & Conclusion")
+    add_bullet_items(s10, [
+        ("Expected Outcomes:", "Eliminates undetected financial covenant contradictions and temporal deadlocks prior to contract signing with zero GPU hardware or external cloud API costs."),
+        ("Zero-Hallucination Soundness:", "Separating neural intent classification from exact rational Simplex solving guarantees mathematically verifiable audit proofs."),
+        ("Actionable Legal Workflow:", "Pinpoints exact rational failure values and generates legal redline amendments verified live in an interactive workbench."),
+        ("Future Enhancements:", "Support for multi-currency conversion covenants and automated multi-article cross-default graph checking."),
+    ], top_in=1.6, font_pt=17, gap_in=0.24)
 
-    p = tf_b.paragraphs[0]
-    p.text = "📊 Training & Verification Metrics Summary"
-    p.font.size = Pt(16)
-    p.font.bold = True
-    p.font.color.rgb = C_CYAN
-
-    p = tf_b.add_paragraph()
-    p.text = "• Neural Classifier Training: Trained on FinCov-1170 dataset (936 train / 234 held-out test clauses), converging from loss 1.077 to 0.010 with 100% Test Macro-F1.\n• Exact Rational Precision: Two-Phase Dictionary Simplex over fractions.Fraction eliminates floating-point rounding errors.\n• Live Redline Verification: Amending Contract 1 with the suggested redline immediately re-verifies as 100% Certified Sound."
-    p.font.size = Pt(12.5)
-    p.font.color.rgb = C_TEXT
-    p.space_before = Pt(6)
-
-    # -------------------------------------------------------------
-    # SLIDE 6: TECHNICAL STACK & ARCHITECTURAL CONTRIBUTIONS
-    # -------------------------------------------------------------
-    s6 = prs.slides.add_slide(blank_layout)
-    set_slide_background(s6)
-    add_header(s6, "Core Modules Engineered From Scratch")
-
-    q_w = Inches(5.6)
-    q_h = Inches(2.2)
-
-    quads = [
-        ("1. Pure-Python DPLL(T) & Simplex Solver", "core/custom_smt_solver.py: Tseitin CNF transformation, DPLL unit propagation, Two-Phase fractions.Fraction Dictionary Simplex with Bland's Rule, and Integer Branch-and-Bound.", Inches(0.8), Inches(1.7), C_GREEN),
-        ("2. From-Scratch NumPy 3-Layer MLP", "core/custom_neural_net.py: Unigram+Bigram Legal TF-IDF Vectorizer, He initialization, ReLU/Softmax layers, analytical backpropagation, and custom Adam optimizer.", Inches(6.9), Inches(1.7), C_BLUE),
-        ("3. Legal Compiler & Invariant Synthesizer", "core/custom_translator.py: Segments contract sections & provisos, links 80+ banking synonyms, and automatically synthesizes quantitative, temporal, and liquidity invariants.", Inches(0.8), Inches(4.2), C_CYAN),
-        ("4. Live Sandbox Verification UI", "app.py & core/explainer.py: Interactive dashboard with real-time contract editing, 4-step conflict visualizers, neural training loss curves, and automated legal redlines.", Inches(6.9), Inches(4.2), C_TEXT),
+    # ---------------- SLIDE 11: REFERENCES ----------------
+    s11 = prs.slides.add_slide(blank_layout)
+    add_beamer_chrome(s11, 11, "References")
+    refs = [
+        "G. B. Dantzig, Linear Programming and Extensions, Princeton University Press, 1963.",
+        "L. de Moura and N. Bjorner, \"Z3: An Efficient SMT Solver,\" TACAS, Springer, 2008.",
+        "D. P. Kingma and J. Ba, \"Adam: A Method for Stochastic Optimization,\" ICLR, 2015.",
+        "T. Brown et al., \"Language Models are Few-Shot Learners,\" NeurIPS, 2020.",
+        "A. d'Avila Garcez and L. C. Lamb, \"Neurosymbolic AI: The 3rd Wave,\" Artificial Intelligence Review, Springer, 2023.",
+        "D. Jurafsky and J. H. Martin, Speech and Language Processing, Pearson / Stanford Draft, 2023.",
     ]
-
-    for title, desc, q_x, q_y, border_color in quads:
-        box = s6.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, q_x, q_y, q_w, q_h)
-        box.fill.solid()
-        box.fill.fore_color.rgb = C_CARD
-        box.line.color.rgb = border_color
-
-        tb = s6.shapes.add_textbox(q_x + Inches(0.2), q_y + Inches(0.15), q_w - Inches(0.4), q_h - Inches(0.3))
+    ry = 1.55
+    for ref in refs:
+        s11.shapes.add_picture(doc_icon, Inches(0.62), Inches(ry + 0.04), width=Inches(0.24), height=Inches(0.28))
+        tb = s11.shapes.add_textbox(Inches(1.02), Inches(ry), Inches(8.35), Inches(0.75))
         tf = tb.text_frame
         tf.word_wrap = True
+        tf.margin_top = 0
         p = tf.paragraphs[0]
-        p.text = title
-        p.font.size = Pt(15)
-        p.font.bold = True
-        p.font.color.rgb = border_color
+        p.text = ref
+        p.font.name = FONT_UI
+        p.font.size = Pt(15.5)
+        p.font.color.rgb = C_REF_BLUE
+        ry += 0.86 if len(ref) > 76 else 0.72
 
-        p = tf.add_paragraph()
-        p.text = desc
-        p.font.size = Pt(12)
-        p.font.color.rgb = C_MUTED
-        p.space_before = Pt(6)
+    # ---------------- SLIDE 12: THANK YOU ----------------
+    s12 = prs.slides.add_slide(blank_layout)
+    add_beamer_chrome(s12, 12)
+    ty = s12.shapes.add_textbox(Inches(1.0), Inches(3.15), Inches(8.0), Inches(1.2))
+    pt = ty.text_frame.paragraphs[0]
+    pt.alignment = PP_ALIGN.CENTER
+    pt.text = "Thank You"
+    pt.font.name = FONT_UI
+    pt.font.size = Pt(44)
+    pt.font.color.rgb = C_BLACK
 
-    # -------------------------------------------------------------
-    # SLIDE 7: CONCLUSION & SUMMARY
-    # -------------------------------------------------------------
-    s7 = prs.slides.add_slide(blank_layout)
-    set_slide_background(s7)
-    add_header(s7, "Conclusion & Key Achievements")
-
-    sum_card = s7.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(1.7), Inches(11.7), Inches(4.9))
-    sum_card.fill.solid()
-    sum_card.fill.fore_color.rgb = C_CARD
-    sum_card.line.color.rgb = C_BLUE
-
-    tb_s = s7.shapes.add_textbox(Inches(1.2), Inches(2.0), Inches(10.9), Inches(4.3))
-    tf_s = tb_s.text_frame
-    tf_s.word_wrap = True
-
-    p = tf_s.paragraphs[0]
-    p.text = "🎯 Summary of Project Outcomes"
-    p.font.size = Pt(20)
-    p.font.bold = True
-    p.font.color.rgb = C_CYAN
-
-    points = [
-        "Built an end-to-end Neuro-Symbolic Legal Invariant Checker for commercial financial credit agreements.",
-        "Trained a custom 3-layer NumPy MLP Neural Classifier on 1,170 legal covenant clauses with 100% held-out test F1.",
-        "Implemented a pure-Python DPLL(T) and Two-Phase Exact Rational Simplex SMT Solver verifying contracts in <15ms.",
-        "Detects quantitative debt conflicts, temporal cure deadlocks, and liquidity Catch-22s with exact rational counterexamples.",
-        "Provides automated legal redline amendments and a live interactive sandbox to verify contract fixes in real time."
-    ]
-
-    for pt in points:
-        p = tf_s.add_paragraph()
-        p.text = "✔ " + pt
-        p.font.size = Pt(14)
-        p.font.color.rgb = C_TEXT
-        p.space_before = Pt(12)
-
-    ppt_path = "PROJECT_PRESENTATION_FOR_PROFESSOR.pptx"
-    prs.save(ppt_path)
-    print(f"Presentation generated successfully: {ppt_path} ({os.path.getsize(ppt_path)} bytes)")
+    out_pptx = "PROJECT_PRESENTATION_FOR_PROFESSOR.pptx"
+    prs.save(out_pptx)
+    print(f"Built Exact RAIT College Template PPTX: {out_pptx} ({os.path.getsize(out_pptx)} bytes)")
 
 
 if __name__ == "__main__":
-    create_deck()
+    create_rait_college_deck()

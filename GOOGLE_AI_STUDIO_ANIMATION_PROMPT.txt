@@ -1,0 +1,117 @@
+Build a single-page interactive **Motion-Graphics & Animated Code Explainer Web App** in React + Tailwind CSS + Framer Motion + Lucide Icons that visually animates and explains our **Neuro-Symbolic Legal Invariant Checker** Final Year Computer Science project from scratch.
+
+CRITICAL GUARDRAILS (SO GENERATION FINISHES IN ONE CLEAN PASS):
+- DO NOT create any CSV uploader, backend server, Gemini API calls, or training loops. All data and code snippets below are pre-computed and self-contained.
+- Keep everything cleanly organized in 2-4 focused React components (`App.tsx`, `scenes.ts`, `SceneCanvas.tsx`, `CodeDrawer.tsx`).
+- Design aesthetic & Typography Pairing:
+  - **Editorial Font Pairing (Mandatory):** Load Google Fonts `'Libre Baskerville'` (or `'Playfair Display'`) and `'Inter'` (weights `300`, `400`, `500`) plus `'JetBrains Mono'` in `index.html`.
+  - Use **authoritative Ivory/Off-White Serif headings** (`font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; color: #f8fafc; letter-spacing: -0.015em`) paired with subtle warm champagne-gold eyebrow rules (`#d4a853`) for all scene titles, card titles, and legal section headers — NEVER use generic neon blue/purple gradient headings.
+  - Pair them with **lighter Sans-Serif subheadings and lead captions** (`font-family: 'Inter', system-ui, sans-serif; font-weight: 300; letter-spacing: 0.01em; color: #94a3b8`) for clean readability and refined visual hierarchy — strictly avoid gimmicky or overly stylized display fonts.
+  - Reserve `'JetBrains Mono'` exclusively for Python code snippets, SMT formulas, and token pills.
+  - Color stage: refined dark-slate editorial stage (`#0b0f17` background, warm champagne gold `#d4a853` editorial rules, emerald `#22c55e` verified proofs, coral red `#ef4444` violations), smooth Framer Motion spring transitions, and animated SVG data-flow particles.
+
+INCLUDE THESE PLAYBACK & INTERACTIVE CONTROLS:
+1. Top Story Progress Bar with 6 clickable Scene Pills (Scenes 1 to 6).
+2. Bottom Cinema Transport Bar: `Play / Pause` auto-advance timer (8 seconds per scene), `Previous / Next` buttons, `Restart`, and a toggle button `</> Inspect Real Python Code` that slides open a synchronized Code X-Ray panel explaining the exact Python lines for the current scene.
+
+ANIMATE THESE 6 EXACT SCENES USING OUR REAL PROJECT DATA & CODE:
+
+### SCENE 1: The Real-World ₹500 Cr / $30M Loan Contract Bug (`sample_contracts/contract_1_leverage_conflict.pdf` & `core/parser.py`)
+- **Visual Motion Graphic:** Animate a 120-page credit agreement splitting into two glowing contract cards moving toward a collision point:
+  - **Section 6.01 (Proviso Step-Up):** Permits `Total Debt <= 4.0 × EBITDA` during a Material Acquisition (`is_acquisition = True`).
+  - **Section 6.02 (Hard Debt Ceiling):** Strictly caps `Total Debt <= $30,000,000` whenever `EBITDA < $8,000,000`.
+  - Animate a live number slider/gauge landing on `EBITDA = $7,562,500`: Section 6.01 flashes GREEN (`Permits $30,250,000`) while Section 6.02 flashes RED (`Illegal Default > $30,000,000!`).
+- **Plain-English Caption:** "Different legal teams draft separate pages of a loan contract. At $7.56M profit, Section 6.01 grants permission to borrow $30.25M, while Section 6.02 declares anything above $30M an illegal default!"
+- **Real Python Code Snippet (`core/parser.py` & `core/custom_translator.py`):**
+```python
+# Proviso splitter separates base rule from acquisition step-up exception
+proviso_split = re.split(
+    r";\s*(?=provided,?\s*(?:however,?)?\s*that\b)", body, maxsplit=1
+)
+segments.append((sec_id, sec_title, base_body))
+segments.append((f"{sec_id}(Step-Up)", f"{sec_title} (Proviso)", prov_body))
+```
+
+### SCENE 2: Real Data Blueprint — FinCov-1170 Corpus & Banking Lexicon (`data/legal_clauses_dataset.json` & `data/financial_lexicon.json`)
+- **Visual Motion Graphic:** Animate raw legal words flying through a **Semantic Normalizer Tunnel**:
+  - `"$30,000,000"` morphs into token pill `__usd_amount__`
+  - `"4.00 to 1.00"` morphs into token pill `__ratio_val__`
+  - `"15 Business Days"` morphs into token pill `__business_days__`
+  - Animate longest-match synonym linking from `financial_lexicon.json` connecting `"Consolidated Total Indebtedness"` -> `total_debt (Real, USD)` and `"Consolidated EBITDA"` -> `ebitda (Real, USD)`.
+  - Display dataset stats badges: `1,170 Labeled Clauses` | `9 Covenant Classes` | `936 Train / 234 Held-Out Test`.
+- **Plain-English Caption:** "Replacing specific dollar numbers with semantic tokens (__usd_amount__) teaches our model the grammatical pattern of a debt cap rather than memorizing fixed numbers."
+- **Real Python Code Snippet (`core/custom_neural_net.py`):**
+```python
+s = re.sub(r"\$\s*\d[\d,]*(?:\.\d+)?", " __usd_amount__ ", text.lower())
+s = re.sub(r"\b\d+\.\d+\s*(?:to\s*1\.00|times|x)\b", " __ratio_val__ ", s)
+tokens = re.findall(r"[a-z_]+", s)
+bigrams = [f"{tokens[i]}_{tokens[i+1]}" for i in range(len(tokens) - 1)]
+idf = math.log((1.0 + n_docs) / (1.0 + df)) + 1.0
+```
+
+### SCENE 3: From-Scratch NumPy 3-Layer MLP Neural Classifier (`core/custom_neural_net.py`)
+- **Visual Motion Graphic:** Draw an animated SVG 4-column neural network (`1,121 TF-IDF Inputs -> 128 ReLU Neurons -> 64 ReLU Neurons -> 9 Softmax Output Classes`) with glowing pulses traveling left-to-right across the edges, lighting up `ACQUISITION_STEP_UP (99.9%)` and `HARD_DEBT_CEILING (99.9%)`. Alongside it, animate the real 45-epoch Cross-Entropy Loss curve dropping from `1.0777` down to `0.0105` in `23.2s` (`100% Test Accuracy & 100% Macro-F1`).
+- **Plain-English Caption:** "Written 100% in pure NumPy using He initialization, ReLU activations, Softmax probabilities, analytical Chain-Rule backpropagation, and a custom Adam optimizer."
+- **Real Python Code Snippet (`core/custom_neural_net.py`):**
+```python
+# Forward Pass (1121 -> 128 -> 64 -> 9)
+z1 = X @ self.W1 + self.b1;  a1 = np.maximum(0.0, z1)  # ReLU 1
+z2 = a1 @ self.W2 + self.b2; a2 = np.maximum(0.0, z2)  # ReLU 2
+probs = softmax(a2 @ self.W3 + self.b3)                # 9 Classes
+
+# Analytical Backpropagation + Custom Adam Update
+dz3 = (probs - one_hot_y) / batch_size
+dW3 = a2.T @ dz3 + l2_reg * self.W3
+```
+
+### SCENE 4: Legal-to-AST Compiler & Automatic Invariant Synthesizer (`core/custom_translator.py` & `core/dsl_schema.py`)
+- **Visual Motion Graphic:** Show English clauses transforming into typed Pydantic AST blocks and feeding into an animated **Cross-Clause Invariant Synthesizer** gear:
+  - `Section 6.01` -> `(is_acquisition == False) => (total_debt <= 3.5 * ebitda)`
+  - `Section 6.01(Step-Up)` -> `(is_acquisition == True) => (total_debt <= 4.0 * ebitda)`
+  - `Section 6.02` -> `(ebitda < 8000000) => (total_debt <= 30000000)`
+  - Show two synthesized invariant beams emerging:
+    1. `INV-001` (Normal `3.5x` vs `$30M` Cap): `3.5 * $8M = $28M <= $30M` (Safe!)
+    2. `INV-002` (Step-Up `4.0x` vs `$30M` Cap): `(is_acquisition and 0 < ebitda < 8M) => (4.0 * ebitda <= 30M)` (Conflict Target!)
+- **Plain-English Caption:** "Whenever two clauses constrain the same financial metric or timeline, our synthesizer automatically constructs a formal mathematical safety invariant to test if they can clash."
+- **Real Python Code Snippet (`core/custom_translator.py`):**
+```python
+LegalInvariant(
+    invariant_id="INV-002",
+    name="Acquisition Step-Up Compatibility with Hard Debt Ceiling",
+    formal_condition="(is_acquisition == True and ebitda < 8000000 and ebitda > 0) => (4.0 * ebitda <= 30000000)",
+    target_clause_ids=["Section 6.01(Step-Up)", "Section 6.02"]
+)
+```
+
+### SCENE 5: Pure-Python DPLL(T) & Exact Rational Two-Phase Simplex Solver (`core/custom_smt_solver.py`)
+- **Visual Motion Graphic:** Animate a 3-step mathematical engine:
+  1. **Two-Stage Guard:** `Stage A: Non-Vacuity (Phi ∧ Guard)` passes (prevents Principle of Explosion Catch-22s) -> `Stage B: Refutation (Phi ∧ ¬Invariant)` asserts `ebitda < 8,000,000` AND `4.0 * ebitda > 30,000,000`.
+  2. **Tseitin CNF & DPLL Tree:** Unit propagation locks `is_acquisition = True`.
+  3. **Animated Number-Line / Simplex Tableau (`fractions.Fraction`):** Highlight the conflict zone between `$7,500,000` and `$8,000,000`! Show Phase I (`x_aux -> 0`) + Phase II maximizing strict slack `delta*` with Bland's Anti-Cycling Rule, landing cleanly on exact rational witness `Fraction(7562500, 1)` (`$7,562,500`) in `11.3 ms`!
+- **Plain-English Caption:** "Instead of floating-point decimals that suffer rounding errors, our solver uses exact Python fractions.Fraction and proves the contradiction in 11.3 milliseconds on CPU."
+- **Real Python Code Snippet (`core/custom_smt_solver.py`):**
+```python
+# Stage A: Non-Vacuity Check (prevents False => anything explosion)
+feas_status, _ = engine.check_satisfiability(AndNode(clause_nodes + [guard_node]))
+
+# Stage B: Refutation Proof: Phi_clauses AND NOT(Invariant)
+refutation = AndNode(tuple(clause_nodes + [NotNode(inv_node)]))
+status_str, counterexample = engine.check_satisfiability(refutation)
+# Strict inequality a*x < b solved via exact Fraction Simplex: a*x + delta <= b, max delta > 0
+```
+
+### SCENE 6: Automated Legal Redline Cure & All 4 Verified Contract Domains (`core/explainer.py` & `app.py`)
+- **Visual Motion Graphic:** Animate the red `SAT — VIOLATION DETECTED` card receiving the **Automated Legal Redline** amendment (`"Subject to the maximum debt ceiling in Section 6.02..."`), re-running through the Simplex pulse in `1.1 ms`, and flipping smoothly into a glowing **emerald GREEN `UNSAT — 100% CERTIFIED SOUND`** shield! Below it, display 4 mini capability badges summarizing our 4 verified suites:
+  - `Contract 1 (Apex)`: `4.0x` Step-Up vs `$30M` Cap -> `SAT ($7.56M EBITDA)` (11.3 ms)
+  - `Contract 2 (Pacific)`: `15-Day` Cure vs `5-Day` Acceleration -> `SAT (Deadlock Day 6–15)` (3.3 ms)
+  - `Contract 3 (Sovereign)`: Priority-Protected Facility -> `UNSAT (100% Sound)` (1.1 ms)
+  - `Contract 4 (Horizon)`: `$15M` Min Cash vs `$10M` Sweep Cap -> `Vacuity Catch-22 Found` (2.8 ms)
+- **Plain-English Caption:** "Our explainer translates the exact rational counterexample into a legal redline fix — and re-verifying the amended contract mathematically certifies 0 violations!"
+- **Real Python Code Snippet (`core/explainer.py`):**
+```python
+result.suggested_redline = (
+    f'Amend {first_clause} by inserting priority subordination: '
+    f'"Subject at all times to the maximum aggregate indebtedness ceiling '
+    f'set forth in {second_clause}, such ratio threshold shall step up..."'
+)
+```

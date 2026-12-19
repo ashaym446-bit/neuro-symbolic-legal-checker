@@ -20,21 +20,60 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Custom CSS for rich visual presentation
+# Custom CSS: Editorial Serif Headings paired with Lighter Sans-Serif Subheadings (No generic blue gradients)
 st.markdown("""
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+    html, body, [class*="css"] {
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+    [data-testid="stMarkdownContainer"] h1,
+    [data-testid="stMarkdownContainer"] h2,
+    [data-testid="stMarkdownContainer"] h3 {
+        font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif !important;
+        color: #f8fafc !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.01em;
+    }
+    [data-testid="stMarkdownContainer"] h4,
+    [data-testid="stMarkdownContainer"] h5 {
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+        font-weight: 400 !important;
+        color: #cbd5e1 !important;
+        letter-spacing: 0.01em;
+    }
+    .header-block {
+        border-left: 3px solid #d4a853;
+        padding-left: 18px;
+        margin-bottom: 1.6rem;
+    }
+    .eyebrow-label {
+        font-family: 'Inter', system-ui, sans-serif !important;
+        font-size: 0.74rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #d4a853;
+        margin-bottom: 0.35rem;
+    }
     .main-header {
-        font-size: 2.2rem;
+        font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif !important;
+        font-size: 2.25rem;
         font-weight: 700;
-        background: -webkit-linear-gradient(45deg, #2563eb, #06b6d4);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 0.2rem;
+        letter-spacing: -0.015em;
+        color: #f8fafc;
+        line-height: 1.2;
+        margin-bottom: 0.45rem;
     }
     .sub-header {
+        font-family: 'Inter', 'Segoe UI Light', system-ui, sans-serif !important;
+        font-weight: 300;
+        letter-spacing: 0.01em;
         color: #94a3b8;
-        font-size: 1.05rem;
-        margin-bottom: 1.5rem;
+        font-size: 1.03rem;
+        line-height: 1.5;
+        margin-bottom: 0;
     }
     .card-violation {
         background-color: rgba(239, 68, 68, 0.08);
@@ -101,10 +140,14 @@ with st.sidebar:
         c2.metric("Macro F1", f"{training_metrics.get('macro_f1_pct', 100.0)}%")
 
 # ----------------- MAIN CONTENT -----------------
-st.markdown('<div class="main-header">Neuro-Symbolic Legal Invariant Checker</div>', unsafe_allow_html=True)
 st.markdown(
-    '<div class="sub-header">100% Self-Built Formal Verification of Financial Credit Agreements '
-    '(Custom NumPy Neural Compiler + Pure-Python DPLL(T) Rational Simplex Solver)</div>',
+    """
+    <div class="header-block">
+        <div class="eyebrow-label">Formal Verification &amp; Contract Intelligence</div>
+        <div class="main-header">Neuro-Symbolic Legal Invariant Checker</div>
+        <div class="sub-header">Automated Invariant Proving &amp; Legal Redlining for Commercial Credit Agreements — NumPy Neural Compiler &amp; Exact Rational Simplex Engine</div>
+    </div>
+    """,
     unsafe_allow_html=True,
 )
 
